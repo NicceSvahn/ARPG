@@ -1,0 +1,10 @@
+*.blend filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.obj filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.glb filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.png filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.tga filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.exr filter=lfs diff=lfs merge=lfs -text
+SourceArt/**/*.psd filter=lfs diff=lfs merge=lfs -text
+*.uasset binary
+*.umap binary
