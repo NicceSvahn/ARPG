@@ -6,8 +6,9 @@ tools=u.AssetToolsHelpers.get_asset_tools()
 lib=u.EditorAssetLibrary
 L=u.MaterialEditingLibrary
 meshpath=dst+'/SM_Betrayer'
-if not lib.does_asset_exist(meshpath):
+def import_mesh():
  t=u.AssetImportTask()
+ t.replace_existing=True
  t.filename=str(src/'SM_Betrayer.fbx')
  t.destination_path=dst
  t.automated=True
@@ -19,6 +20,7 @@ if not lib.does_asset_exist(meshpath):
  f.static_mesh_import_data.combine_meshes=True
  t.options=f
  tools.import_asset_tasks([t])
+import_mesh()
 mesh=lib.load_asset(meshpath)
 slots=[str(x.material_slot_name) for x in mesh.static_materials]
 u.log('BETRAYER '+str(slots)+' '+str(mesh.get_bounds()))
@@ -30,15 +32,26 @@ def wire(a,c,p=''):
  assert L.connect_material_expressions(a,'',c,p),str(c)
 def plug(a,p):
  assert L.connect_material_property(a,'',getattr(u.MaterialProperty,'MP_'+p)),p
-if not lib.does_asset_exist(dst+'/T_BetrayerWear'):
+def texture(name,mode=None):
  t=u.AssetImportTask()
- t.filename=str(src/'T_BetrayerWear.png')
+ t.filename=str(src/(name+'.png'))
  t.destination_path=dst
  t.automated=True
+ t.replace_existing=True
  t.save=True
  tools.import_asset_tasks([t])
-tex=lib.load_asset(dst+'/T_BetrayerWear')
-assert tex
+ asset=lib.load_asset(dst+'/'+name)
+ assert asset
+ if mode:
+  asset.set_editor_property('srgb',False)
+  asset.set_editor_property('compression_settings',mode)
+  if mode==u.TextureCompressionSettings.TC_NORMALMAP:
+   asset.set_editor_property('flip_green_channel',True)
+  assert lib.save_loaded_asset(asset,False)
+ return asset
+tex=texture('T_BetrayerWear')
+normal=texture('T_Betrayer_Normal',u.TextureCompressionSettings.TC_NORMALMAP)
+roughmap=texture('T_Betrayer_Roughness',u.TextureCompressionSettings.TC_MASKS)
 for name,color,metal,rough,glow in json.loads((src/'palette.json').read_text()):
  label='M_BH_'+name
  path=dst+'/'+label
@@ -49,7 +62,11 @@ for name,color,metal,rough,glow in json.loads((src/'palette.json').read_text()):
  wire(expr('TextureSample',texture=tex),mul,'B')
  plug(mul,'BASE_COLOR')
  plug(expr('Constant',r=metal),'METALLIC')
- plug(expr('Constant',r=rough),'ROUGHNESS')
+ plug(expr('TextureSample',texture=normal,sampler_type=u.MaterialSamplerType.SAMPLERTYPE_NORMAL),'NORMAL')
+ rmap=expr('TextureSample',texture=roughmap,sampler_type=u.MaterialSamplerType.SAMPLERTYPE_MASKS)
+ amount=expr('Multiply',const_b=1.35*rough)
+ assert L.connect_material_expressions(rmap,'R',amount,'A')
+ plug(amount,'ROUGHNESS')
  if glow:
   plug(expr('Constant3Vector',constant=u.LinearColor(*[x*glow for x in color],1)),'EMISSIVE_COLOR')
  L.layout_material_expressions(mat)
