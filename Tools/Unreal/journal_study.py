@@ -1,6 +1,11 @@
 """JournalStudy environment assembly for Unreal Editor 5.8."""
 import unreal as u,json
 from pathlib import Path
+import sys
+tool_dir = str(Path(__file__).resolve().parent)
+if tool_dir not in sys.path:
+ sys.path.insert(0, tool_dir)
+from art_lookup import art_load, art_exists, art_create, destination
 src=Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))/'SourceArt/Environment/JournalStudy'
 data=json.loads((src/'JournalStudy.json').read_text())
 dst='/Game/Blueprints/Maps/Environment/JournalStudy'
@@ -10,14 +15,14 @@ lib=u.EditorAssetLibrary
 tools=u.AssetToolsHelpers.get_asset_tools()
 def log(v):u.log('JOURNAL '+str(v))
 def load(folder,name):
- return lib.load_asset(dst+'/'+folder+'/'+name)
+ return art_load(dst+'/'+folder+'/'+name)
 def assets():
  tasks=[]
  for path in sorted(src.iterdir()):
   if path.suffix not in ['.png','.fbx']:continue
   t=u.AssetImportTask()
   t.filename=str(path)
-  t.destination_path=dst+('/Meshes' if path.suffix=='.fbx' else '/Textures')
+  destination(t,dst+('/Meshes' if path.suffix=='.fbx' else '/Textures'))
   t.automated=True;t.save=True;t.replace_existing=True
   if path.suffix=='.fbx':
    opts=u.FbxImportUI()
@@ -33,7 +38,7 @@ def assets():
  mats={}
  for name,(color,rough,metal,tex,emit) in data['materials'].items():
   label='M_JS_'+name;folder=dst+'/Materials'
-  mat=load('Materials',label) if lib.does_asset_exist(folder+'/'+label) else tools.create_asset(label,folder,u.Material,u.MaterialFactoryNew())
+  mat=load('Materials',label) if art_exists(folder+'/'+label) else art_create(label,folder,u.Material,u.MaterialFactoryNew())
   L.delete_all_material_expressions(mat)
   if name in ['Wine','Sage','Hem','Olive']:mat.set_editor_property('two_sided',True)
   def node(kind,**kwargs):
@@ -82,7 +87,7 @@ def assets():
   assert lib.save_loaded_asset(mat,False)
   mats[name]=mat
  for k in ['Wax','Flame','Wick']:
-  mats[k]=lib.load_asset(base_candles+'/Materials/M_LC_'+k)
+  mats[k]=art_load(base_candles+'/Materials/M_LC_'+k)
   assert mats[k]
  for path in src.glob('*.fbx'):
   mesh=load('Meshes',path.stem)
@@ -113,7 +118,7 @@ def build():
   a.set_actor_label('JS_%s_%03d'%(name,counts[name]))
   a.set_folder_path('JournalStudy/'+folder)
   return a
- meshes={n:lib.load_asset(base_candles+'/Meshes/SM_LC_Votive') if n=='Votive' else load('Meshes','SM_JS_'+n) for n in {row[0] for row in data['objects']}}
+ meshes={n:art_load(base_candles+'/Meshes/SM_LC_Votive') if n=='Votive' else load('Meshes','SM_JS_'+n) for n in {row[0] for row in data['objects']}}
  for n,x,y,z,yaw,s in data['objects']:
   assert meshes[n],n
   a=spawn(u.StaticMeshActor,n,'Art/'+n,pos(x,y,z),yaw)
@@ -122,7 +127,7 @@ def build():
   c.set_collision_profile_name('NoCollision')
   a.set_actor_scale3d(u.Vector(s,s,s))
  log('art placed')
- cube=lib.load_asset('/Engine/BasicShapes/Cube')
+ cube=art_load('/Engine/BasicShapes/Cube')
  def block(n,x,y,z,w,d,h):
   a=spawn(u.StaticMeshActor,n,'Collision/'+n,pos(x,y,z))
   c=a.static_mesh_component
@@ -179,12 +184,12 @@ def verify():
    assert not c.is_visible() and c.get_collision_enabled()!=u.CollisionEnabled.NO_COLLISION
    blocks+=1
   else:
-   assert c.get_num_materials() and all(m and m.get_name().startswith(('M_JS_','M_LC_')) for m in c.get_materials()),a.get_actor_label()
+   assert c.get_num_materials() and all(m and m.get_path_name().startswith('/Game/Art/Materials/') for m in c.get_materials()),a.get_actor_label()
    assert c.get_collision_enabled()==u.CollisionEnabled.NO_COLLISION
    art+=1
  assert art==len(data['objects']) and blocks>len(data['bounds'])
  log(('verified',art,blocks))
-if not lib.does_asset_exist(level) or '-RebuildJournalStudy' in u.SystemLibrary.get_command_line():
+if not art_exists(level) or '-RebuildJournalStudy' in u.SystemLibrary.get_command_line():
  assets()
  build()
 verify()

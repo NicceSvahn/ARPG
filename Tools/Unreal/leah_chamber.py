@@ -1,6 +1,11 @@
 """LeahChamber environment assembly for Unreal Editor 5.8."""
 import unreal as u,json
 from pathlib import Path
+import sys
+tool_dir = str(Path(__file__).resolve().parent)
+if tool_dir not in sys.path:
+ sys.path.insert(0, tool_dir)
+from art_lookup import art_load, art_exists, art_create, destination
 src=Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))/'SourceArt/Environment/LeahChamber'
 data=json.loads((src/'LeahChamber.json').read_text())
 dst='/Game/Blueprints/Maps/Environment/LeahChamber'
@@ -11,7 +16,7 @@ lib=u.EditorAssetLibrary
 tools=u.AssetToolsHelpers.get_asset_tools()
 def log(v):u.log('CHAMBER '+str(v))
 def load(folder,name):
- return lib.load_asset(dst+'/'+folder+'/'+name)
+ return art_load(dst+'/'+folder+'/'+name)
 def assets():
  dressing='-DressLeahChamber' in u.SystemLibrary.get_command_line()
  selected={'SM_CH_'+n for n in ('Cask','Harvest','Coffer','HearthMat','Cups')}
@@ -21,7 +26,7 @@ def assets():
   if dressing and path.stem not in selected:continue
   t=u.AssetImportTask()
   t.filename=str(path)
-  t.destination_path=dst+('/Meshes' if path.suffix=='.fbx' else '/Textures')
+  destination(t,dst+('/Meshes' if path.suffix=='.fbx' else '/Textures'))
   t.automated=True;t.save=True;t.replace_existing=True
   if path.suffix=='.fbx':
    opts=u.FbxImportUI()
@@ -41,7 +46,7 @@ def assets():
    mats[name]=load('Materials',label)
    assert mats[name]
    continue
-  mat=load('Materials',label) if lib.does_asset_exist(folder+'/'+label) else tools.create_asset(label,folder,u.Material,u.MaterialFactoryNew())
+  mat=load('Materials',label) if art_exists(folder+'/'+label) else art_create(label,folder,u.Material,u.MaterialFactoryNew())
   L.delete_all_material_expressions(mat)
   if name in ['Velvet','Damask','Trim','Wine']:mat.set_editor_property('two_sided',True)
   def node(kind,**kwargs):
@@ -52,8 +57,8 @@ def assets():
   def col(values):return node('Constant3Vector',constant=u.LinearColor(*values,1))
   base=col(color)
   if tex:
-   im=lib.load_asset(study+'/Textures/T_JS_'+tex)
-   nm=lib.load_asset(study+'/Textures/T_JS_'+tex+'_Normal')
+   im=art_load(study+'/Textures/T_JS_'+tex)
+   nm=art_load(study+'/Textures/T_JS_'+tex+'_Normal')
    assert im and nm
    sample=node('TextureSample',texture=im)
    normal=node('TextureSample',texture=nm,sampler_type=u.MaterialSamplerType.SAMPLERTYPE_NORMAL)
@@ -90,7 +95,7 @@ float b=sin(12.1*Sec+.11*Coord.x+.042*Coord.z);
   assert mesh,path
   for i,slot in enumerate(mesh.static_materials):
    key=str(slot.material_slot_name)
-   if key not in mats:mats[key]=lib.load_asset(study+'/Materials/M_JS_'+key)
+   if key not in mats:mats[key]=art_load(study+'/Materials/M_JS_'+key)
    assert mats[key],key
    mesh.set_material(i,mats[key])
   assert lib.save_loaded_asset(mesh,False)
@@ -123,7 +128,7 @@ def build(append=False):
   a.set_actor_label(label)
   a.set_folder_path('LeahChamber/'+folder)
   return a
- meshes={n:lib.load_asset(base_candles+'/Meshes/SM_LC_Votive') if n=='Votive' else lib.load_asset(study+'/Meshes/SM_JS_'+n) if n in data['shared'] else load('Meshes','SM_CH_'+n) for n in {row[0] for row in data['objects']}}
+ meshes={n:art_load(base_candles+'/Meshes/SM_LC_Votive') if n=='Votive' else art_load(study+'/Meshes/SM_JS_'+n) if n in data['shared'] else load('Meshes','SM_CH_'+n) for n in {row[0] for row in data['objects']}}
  for n,x,y,z,yaw,s in data['objects']:
   assert meshes[n],n
   a=spawn(u.StaticMeshActor,n,'Art/'+n,pos(x,y,z),yaw)
@@ -133,7 +138,7 @@ def build(append=False):
   c.set_collision_profile_name('NoCollision')
   a.set_actor_scale3d(u.Vector(s,s,s))
  log('art placed')
- cube=lib.load_asset('/Engine/BasicShapes/Cube')
+ cube=art_load('/Engine/BasicShapes/Cube')
  def block(n,x,y,z,w,d,h):
   a=spawn(u.StaticMeshActor,n,'Collision/'+n,pos(x,y,z))
   if a is None:return
@@ -196,13 +201,13 @@ def verify():
    assert not c.is_visible() and c.get_collision_enabled()!=u.CollisionEnabled.NO_COLLISION
    blocks+=1
   else:
-   assert c.get_num_materials() and all(m and m.get_name().startswith(('M_CH_','M_LC_','M_JS_')) for m in c.get_materials()),a.get_actor_label()
+   assert c.get_num_materials() and all(m and m.get_path_name().startswith('/Game/Art/Materials/') for m in c.get_materials()),a.get_actor_label()
    assert c.get_collision_enabled()==u.CollisionEnabled.NO_COLLISION
    art+=1
  assert art==len(data['objects']) and blocks>len(data['bounds'])
  log(('verified',art,blocks))
 if '-AppendLeahDressing' in u.SystemLibrary.get_command_line():build(True)
-elif not lib.does_asset_exist(level) or '-RebuildLeahChamber' in u.SystemLibrary.get_command_line():
+elif not art_exists(level) or '-RebuildLeahChamber' in u.SystemLibrary.get_command_line():
  assets()
  build()
 verify()

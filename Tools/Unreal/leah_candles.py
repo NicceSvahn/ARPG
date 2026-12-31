@@ -1,6 +1,11 @@
 """LeahCandles environment assembly for Unreal Editor 5.8."""
 import unreal as u,json
 from pathlib import Path
+import sys
+tool_dir = str(Path(__file__).resolve().parent)
+if tool_dir not in sys.path:
+ sys.path.insert(0, tool_dir)
+from art_lookup import art_load, art_exists, art_create, destination
 src=Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))/'SourceArt/Environment/Props/LeahCandles'
 
 dst='/Game/Blueprints/Maps/Environment/Props/LeahCandles'
@@ -9,14 +14,14 @@ lib=u.EditorAssetLibrary
 tools=u.AssetToolsHelpers.get_asset_tools()
 def log(v):u.log('EDSVAD '+str(v))
 def load(folder,name):
- return lib.load_asset(dst+'/'+folder+'/'+name)
+ return art_load(dst+'/'+folder+'/'+name)
 def assets():
  tasks=[]
  for path in sorted(src.iterdir()):
   if path.suffix not in ['.png','.fbx']:continue
   t=u.AssetImportTask()
   t.filename=str(path)
-  t.destination_path=dst+('/Meshes' if path.suffix=='.fbx' else '/Textures')
+  destination(t,dst+('/Meshes' if path.suffix=='.fbx' else '/Textures'))
   t.automated=True;t.save=True;t.replace_existing=True
   if path.suffix=='.fbx':
    opts=u.FbxImportUI()
@@ -32,7 +37,7 @@ def assets():
  mats={}
  for name in ['Wax','Flame','Wick']:
   label='M_LC_'+name;folder=dst+'/Materials'
-  mat=load('Materials',label) if lib.does_asset_exist(folder+'/'+label) else tools.create_asset(label,folder,u.Material,u.MaterialFactoryNew())
+  mat=load('Materials',label) if art_exists(folder+'/'+label) else art_create(label,folder,u.Material,u.MaterialFactoryNew())
   L.delete_all_material_expressions(mat)
   def node(kind,**kwargs):
    obj=L.create_material_expression(mat,getattr(u,'MaterialExpression'+kind))
@@ -86,7 +91,7 @@ def verify():
  mesh=load('Meshes','SM_LC_Votive')
  names={slot.material_interface.get_name() for slot in mesh.static_materials}
  log((names,mesh.get_bounds()))
- assert names=={'M_LC_Wick','M_LC_Wax','M_LC_Flame'}
+ assert names=={'M_Wick','M_Wax','M_Flame'}
  assert 21<mesh.get_bounds().box_extent.z<29
  for k in ['MP_WORLD_POSITION_OFFSET','MP_EMISSIVE_COLOR']:
   assert u.MaterialEditingLibrary.get_material_property_input_node(load('Materials','M_LC_Flame'),getattr(u.MaterialProperty,k))
