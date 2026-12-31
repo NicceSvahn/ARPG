@@ -16,6 +16,46 @@ def log(s):u.log('LIB '+str(s))
 lib=u.EditorAssetLibrary
 tools=u.AssetToolsHelpers.get_asset_tools()
 sms=u.get_editor_subsystem(u.StaticMeshEditorSubsystem)
+def winter_materials():
+ if not any(d['pack']=='Winter' for d in catalog.values()):return {}
+ dst='/Game/Art/Textures/Winter'
+ mi='/Game/Art/Materials/Instances/Winter'
+ L=u.MaterialEditingLibrary
+ master=lib.load_asset('/Game/Art/Materials/Masters/M_Surface')
+ assert master
+ for n in ['T_Powder','T_Powder_Normal']:
+  path=dst+'/'+n
+  if lib.does_asset_exist(path):continue
+  t=u.AssetImportTask();t.automated=True;t.save=False;t.filename=str(src/'Winter'/(n+'.png'));t.destination_path=dst
+  tools.import_asset_tasks([t])
+  a=lib.load_asset(path)
+  assert a,n
+  if n.endswith('_Normal'):
+   a.set_editor_property('srgb',False)
+   a.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_NORMALMAP)
+  assert lib.save_loaded_asset(a,False)
+ result={}
+ for name,tex,c,r in [
+  ('Snow','Winter/T_Powder',(.815,.909,1.),.81),
+  ('Ice','Winter/T_Powder',(.314,.514,.63),.205),
+  ('BogOak','Wood/T_Oak',(.132,.088,.064),.853),
+  ('PineGrey','Wood/T_Oak',(.26,.193,.14),.879),
+  ('Break','Wood/T_Oak',(.514,.335,.203),.84)]:
+  path=mi+'/MI_'+name
+  result[name]=path
+  if lib.does_asset_exist(path):continue
+  inst=tools.create_asset('MI_'+name,mi,u.MaterialInstanceConstant,u.MaterialInstanceConstantFactoryNew())
+  L.set_material_instance_parent(inst,master)
+  for key,f in [('Albedo',''),('Normal','_Normal')]:
+   a=lib.load_asset('/Game/Art/Textures/'+tex+f)
+   assert a,tex
+   L.set_material_instance_texture_parameter_value(inst,key,a)
+   assert L.get_material_instance_texture_parameter_value(inst,key)==a
+  L.set_material_instance_vector_parameter_value(inst,'Tint',u.LinearColor(*c,1))
+  L.set_material_instance_scalar_parameter_value(inst,'Roughness',r)
+  L.update_material_instance(inst)
+  assert lib.save_loaded_asset(inst,False)
+ return result
 def ingest():
  # Without -Pack= this only imports missing assets. A named pack refreshes that collection.
  command=u.SystemLibrary.get_command_line().split()
@@ -23,6 +63,7 @@ def ingest():
  todo={k:d for k,d in catalog.items() if (pack==d['pack'] if pack else not lib.does_asset_exist(d['path']))}
  if pack:assert todo,pack
  materials={p.split('/')[-1].split('.')[0][2:]:p for p in lib.list_assets('/Game/Art/Materials',True,False) if p.split('/')[-1].startswith('M_')}
+ materials.update(winter_materials())
  for i in range(0,len(todo),12):
   batch=list(todo.items())[i:i+12]
   tasks=[]

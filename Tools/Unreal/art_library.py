@@ -24,12 +24,16 @@ assets.update({k:v['path'] for k,v in catalog.items()})
 traces=sorted(p.split('.')[0] for p in lib.list_assets('/Game/Art/Environment/Decals',True,False) if '/MI_Decal_' in p)
 assert traces
 extra={}
-for pack in sorted({v['pack'] for v in catalog.values()}):
+def add_pack(pack):
  ps=sorted(v['path'] for v in catalog.values() if v['pack']==pack)
  for i in range(0,len(ps),12):
   extra[pack+' '+str(i//12+1)]=ps[i:i+12]
+packs=sorted({v['pack'] for v in catalog.values()})
+for pack in packs:
+ if pack!='Winter':add_pack(pack)
 for i in range(0,len(traces),10):
  extra['Decals '+str(i//10+1)]=traces[i:i+10]
+if 'Winter' in packs:add_pack('Winter')
 def get(p):
  a=lib.load_asset(p)
  assert a,p

@@ -96,12 +96,23 @@ def done(name,folder,collision='',ground=True):
  uv=mesh.uv_layers.new(name='Surface')
  for p,k in zip(mesh.polygons,ids):
   p.material_index=keys.index(k)
+  if k=='Snow':p.use_smooth=True
   a,c,d=map(abs,p.normal)
+  grain=None
+  if k in ('PineGrey','BogOak','Break'):
+   points=[V(verts[mesh.loops[i].vertex_index]) for i in p.loop_indices]
+   grain=max([pt-points[j-1] for j,pt in enumerate(points)],key=lambda e:e.length)
+   if grain.length<.05:grain=V((0,0,1))
+   grain.normalize()
+   across=grain.cross(p.normal).normalized()
   for i in p.loop_indices:
    x,y,z=verts[mesh.loops[i].vertex_index]
    u,v=(x,y) if d>=max(a,c) else ((y,z) if a>c else (x,z))
    size=dict(Oak=1.21,Weave=.94,Hide=.42).get(palette[k][3],1.38)
    if palette[k][3]=='Oak' and d>=max(a,c) and k not in ('Floor','Umber','Flax'):u,v=v,u
+   if grain is not None:
+    pos=V((x,y,z))
+    u,v=across.dot(pos),grain.dot(pos)
    u+=.127;v+=.346
    uv.data[i].uv=(u/size,v/size)
  bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bmesh.ops.triangulate(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()

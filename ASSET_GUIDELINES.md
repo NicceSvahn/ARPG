@@ -45,12 +45,21 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 31–32 | Vault | 16 | Valv, murar, stenläggning, trappor och rasmassor |
 | 33–34 | Village | 22 | Brunn, vagnar, marknadsstånd, skyltar och varor |
 | 35–36 | Decals | 20 MI | Blod, sot, stövlar och hjulspår |
+| 37–39 | Winter | 36 | Taklösa husrester, trä, sten, hjul, snödrivor och bråte |
+
+### Vinterruiner
+
+- Sök efter `Snow` under `Content/Art/Environment`. Använd `SM_House_Snow_Hearth_01` för en taklös stuga med härd eller börja med `SM_Corner_Snow_Cabin_01` och `SM_Corner_Snow_Stone_01`. De är fristående modeller med öppna passager. Lägg dem direkt i en befintlig WFC-ruta.
+- Bygg vidare längs en 400 cm linje med `Wall_Snow_Logs`, `Wall_Snow_Breach` och `Wall_Snow_Shutter`. Måtten anger bygglinjen. Snödrivor, stenar och utstickande ändar får överlappa vid skarvarna. Dörr och karm har separata pivoter i mitten av nederkanten.
+- Småhjul, drivor och löst bråte saknar blockerande kollision. Sänk en lös snödriva någon centimeter i marken för att dölja skarven. Välj mellan helt hjul, knäckt hjul och större kvarnhjul.
+- Kombinera `Window_Snow_Lancet`, `Pillar_Snow_Cinquefoil` och `Door_Snow_Fallen` för en kapellruin. Reliefen återkommer på vägaltaret. Klockan är statisk. [winter_relief.py](Tools/Blender/winter_relief.py) körs automatiskt av [winter.py](Tools/Blender/winter.py).
+- Snön är modellerad för upprätt placering. Rotera kring Z för variation. [Winter](SourceArt/Environment/Winter) innehåller Blender-filen, FBX-filer, texturer och exakta yttermått. `-Pack=Winter` uppdaterar modellerna. Importera om ändrade texturer separat.
 
 ### När du bygger
 
 - Sök efter funktion under `Content/Art/Environment`. Exempelvis finns mat från både marknaden och värdshuset i `Props/Food`. Samlingsnamnen används i showroomet och i [källbiblioteket](SourceArt/Environment).
 - Snäpp timmer- och stenväggar i steg om 100 cm. Fem sektioner på 400 cm täcker en WFC-ruta. Våningshöjden för Timber är 320 cm och för Vault 400 cm. Kombinera `Wall_Passage_400` med `Door_Ironbound_160` eller lämna öppet. Taknocken går längs Y. Takets 400/200 anger längden, med taksprång på sidorna.
-- Alla 221 tillägg har pivot på underkant. För de nya golven anger du negativt Z motsvarande höjden i respektive `catalog.json` för att lägga högsta punkten vid noll. Stenarnas ytor varierar något. Sätt sarkofaglocket 88 cm över basens origo och kistlocket cirka 46 cm över träkistans.
+- Alla 257 tillägg har pivot på underkant. För de nya golven anger du negativt Z motsvarande höjden i respektive `catalog.json` för att lägga högsta punkten vid noll. Stenarnas ytor varierar något. Sätt sarkofaglocket 88 cm över basens origo och kistlocket cirka 46 cm över träkistans.
 - `BP_*_Lit_01` i Assemblies ger lokalt ljus. Motsvarande SM är fristående modeller. Eldstäderna i Camp visar glöd eller aska. Fällorna, kistorna, dörrarna och spåren är statisk scenografi utan skade-, öppnings- eller annan spelmekanik.
 - Dra en `MI_Decal_*` från `Environment/Decals` till en yta. Rikta projektionen in mot underlaget. Börja med Decal Size X runt 5–10 cm för att minska genomslag på närliggande objekt. Y och Z styr utbredningen. För mindre märken som handavtryck kan 14 cm i Y och Z passa. Välj Fresh eller Dried för blod. Maskerna finns under `Textures/Decals`.
 - De större föremålen har förenklad kollision. Kontrollera passager i din egen karta och välj NoCollision för ren dekor vid behov.
