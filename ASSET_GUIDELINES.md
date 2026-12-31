@@ -53,6 +53,14 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 48 | Frostland | 6 | Snögolv med sex par sömlösa färg- och normaltexturer |
 | 49 | Walkable | 6 BP | Samma golv med stöd för klickförflyttning |
 | 50–51 | Steading | 14 | Härbren, trappa, biodling, duvslag, mejeri, slädar, höhässja och harv |
+| 52–53 | Strand | 15 | Klinkbyggda båtar, bryggor, åra, nät, mjärde, fiskställning, vinsch, ankare, flöten, pollare och kaveldun |
+| 54 | Jetties | 2 BP | Bryggor med stöd för klickförflyttning |
+
+### Strand och fiske
+
+- Sök efter `BP_Floor_Jetty` i `Environment/Assemblies`. Placera sektionerna med 400 cm mellan mittpunkterna längs lokal X. Sätt pivoten 105 cm under anslutande gångyta. Snö och rep är dekorativa. Lägg navmesh över bryggan i spelbanan.
+- Den skadade sektionen `SM_Jetty_Ruined_200_01` är avsedd för en avbruten brygga. Mittpartiet saknar bärande kollision.
+- Båtarna är statiska. Sänk kölen cirka 20–30 cm under vattenytan eller dra upp båten på land intill vinschen. Kombinera med fiskeredskap från `Props/Fishing` och kaveldun från `Nature/Wetlands`.
 
 ### Snömark och gårdar
 

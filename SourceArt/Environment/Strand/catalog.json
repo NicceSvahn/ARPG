@@ -1,0 +1,249 @@
+{
+ "SM_Oar_Ash_01": {
+  "folder": "Props/Fishing",
+  "collision": "",
+  "size": [
+   219.0,
+   22.2,
+   9.94
+  ]
+ },
+ "SM_Skiff_Clinker_01": {
+  "folder": "Props/Fishing",
+  "collision": [
+   [
+    0,
+    0,
+    0.33,
+    2.25,
+    1.398,
+    0.65
+   ],
+   [
+    -1.51,
+    0,
+    0.496,
+    0.81,
+    0.706,
+    0.633
+   ],
+   [
+    1.51,
+    0,
+    0.496,
+    0.81,
+    0.706,
+    0.633
+   ]
+  ],
+  "size": [
+   435.47,
+   162.02,
+   117.25
+  ]
+ },
+ "SM_Skiff_Clinker_Snow_01": {
+  "folder": "Props/Fishing",
+  "collision": [
+   [
+    0,
+    0,
+    0.33,
+    2.25,
+    1.398,
+    0.65
+   ],
+   [
+    -1.51,
+    0,
+    0.496,
+    0.81,
+    0.706,
+    0.633
+   ],
+   [
+    1.51,
+    0,
+    0.496,
+    0.81,
+    0.706,
+    0.633
+   ]
+  ],
+  "size": [
+   435.47,
+   172.3,
+   117.25
+  ]
+ },
+ "SM_Jetty_Rope_400_01": {
+  "folder": "Architecture/Waterfront",
+  "collision": [
+   [
+    0,
+    0,
+    0.529,
+    4,
+    2.02,
+    1.05
+   ]
+  ],
+  "size": [
+   400.0,
+   211.9,
+   152.47
+  ]
+ },
+ "SM_Jetty_Snow_400_01": {
+  "folder": "Architecture/Waterfront",
+  "collision": [
+   [
+    0,
+    0,
+    0.529,
+    4,
+    2.02,
+    1.05
+   ]
+  ],
+  "size": [
+   400.0,
+   213.52,
+   165.11
+  ]
+ },
+ "SM_Jetty_Ruined_200_01": {
+  "folder": "Architecture/Waterfront",
+  "collision": [
+   [
+    -0.6,
+    0,
+    0.529,
+    0.8,
+    2,
+    1.05
+   ],
+   [
+    0.92,
+    0,
+    0.529,
+    0.16,
+    2,
+    1.05
+   ]
+  ],
+  "size": [
+   200.0,
+   208.39,
+   153.5
+  ]
+ },
+ "SM_Trap_Eel_Wicker_01": {
+  "folder": "Props/Fishing",
+  "collision": "box",
+  "size": [
+   113.59,
+   57.77,
+   66.44
+  ]
+ },
+ "SM_Net_Mending_01": {
+  "folder": "Props/Fishing",
+  "collision": [
+   [
+    0,
+    0,
+    1.07,
+    2.915,
+    0.224,
+    2.14
+   ]
+  ],
+  "size": [
+   301.55,
+   120.69,
+   237.94
+  ]
+ },
+ "SM_Rack_Stockfish_01": {
+  "folder": "Props/Fishing",
+  "collision": "box",
+  "size": [
+   375.8,
+   208.17,
+   252.41
+  ]
+ },
+ "SM_Anchor_Grapnel_01": {
+  "folder": "Props/Fishing",
+  "collision": "round",
+  "size": [
+   87.6,
+   75.31,
+   120.23
+  ]
+ },
+ "SM_Line_CorkFloats_01": {
+  "folder": "Props/Fishing",
+  "collision": "",
+  "size": [
+   83.39,
+   64.42,
+   24.25
+  ]
+ },
+ "SM_Bollard_Tarred_01": {
+  "folder": "Architecture/Waterfront",
+  "collision": [
+   [
+    0,
+    0,
+    0.482,
+    0.343,
+    0.343,
+    0.964
+   ]
+  ],
+  "size": [
+   86.26,
+   54.82,
+   95.6
+  ]
+ },
+ "SM_Winch_Slipway_01": {
+  "folder": "Architecture/Waterfront",
+  "collision": [
+   [
+    0,
+    0,
+    0.571,
+    1.429,
+    0.693,
+    1.142
+   ]
+  ],
+  "size": [
+   173.0,
+   143.52,
+   114.18
+  ]
+ },
+ "SM_Reeds_Bulrush_01": {
+  "folder": "Nature/Wetlands",
+  "collision": "",
+  "size": [
+   156.47,
+   114.35,
+   150.07
+  ]
+ },
+ "SM_Reeds_Bulrush_Snow_01": {
+  "folder": "Nature/Wetlands",
+  "collision": "",
+  "size": [
+   196.14,
+   117.7,
+   150.79
+  ]
+ }
+}

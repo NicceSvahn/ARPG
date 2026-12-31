@@ -43,11 +43,15 @@ for pack in original:
 for i in range(0,len(traces),10):
  extra['Decals '+str(i//10+1)]=traces[i:i+10]
 floor_kits={'Floor_'+k[3:-3]:k for k,d in catalog.items() if d['pack']=='Frostland'}
-order=['Winter','Croft','Taiga','March','Hearthside','Frostland','Steading']
+order=['Winter','Croft','Taiga','March','Hearthside','Frostland','Steading','Strand']
 for pack in order+sorted(set(packs)-set(order+original)):
  if pack in packs:add_pack(pack)
  if pack=='Frostland' and floor_kits:
   extra['Walkable']=['/Game/Art/Environment/Assemblies/BP_'+name+'_01' for name in floor_kits]
+ if pack=='Strand' and pack in packs:
+  docks={'Floor_'+k[3:-3]:k for k in sorted(catalog) if k.startswith('SM_Jetty_') and k.endswith('_400_01')}
+  floor_kits.update(docks)
+  extra['Jetties']=['/Game/Art/Environment/Assemblies/BP_'+name+'_01' for name in docks]
 def get(p):
  a=lib.load_asset(p)
  assert a,p
