@@ -52,11 +52,13 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 46–47 | Hearthside | 15 | Mattor, målningar, skåp och sittmöbler |
 | 48 | Frostland | 6 | Snögolv med sex par sömlösa färg- och normaltexturer |
 | 49 | Walkable | 6 BP | Samma golv med stöd för klickförflyttning |
+| 50–51 | Steading | 14 | Härbren, trappa, biodling, duvslag, mejeri, slädar, höhässja och harv |
 
 ### Snömark och gårdar
 
 - Dra in `BP_Floor_SnowWagon_400_01` från `Environment/Assemblies` för hjulspår. Sök på `BP_Floor_Snow` för alla sex. Snappa med 400 cm mellan mittpunkterna och sätt Z till önskad gånghöjd. Dessa golv har pivot på ovansidan och blockerar `MovementGround`.
 - För egen geometri finns materialen i `Materials/Instances/Frostland`. Upprepa samma variant för en sammanhängande yta. Dölj skarvar mellan olika motiv med drivor, låga buskar eller murar.
+- Använd `SM_Granary_Raised_01` eller snövarianten som en stängd exteriör. Sätt `SM_Steps_Granary_01` på samma markhöjd framför dörren, ungefär 205 cm från byggnadens mitt. Det översta steget är cirka 84 cm högt.
 - Prova att kombinera ett stall från Croft med en trasig kallmur från March. Placera hö och en vattenho under taket och gruppera granarna i olika höjder runt gården.
 
 ### Vinterruiner
@@ -71,7 +73,7 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 
 - Sök efter funktion under `Content/Art/Environment`. Exempelvis finns mat från både marknaden och värdshuset i `Props/Food`. Samlingsnamnen används i showroomet och i [källbiblioteket](SourceArt/Environment).
 - Snäpp timmer- och stenväggar i steg om 100 cm. Fem sektioner på 400 cm täcker en WFC-ruta. Våningshöjden för Timber är 320 cm och för Vault 400 cm. Kombinera `Wall_Passage_400` med `Door_Ironbound_160` eller lämna öppet. Taknocken går längs Y. Takets 400/200 anger längden, med taksprång på sidorna.
-- De första 257 tilläggen har pivot på underkant. För de nya golven anger du negativt Z motsvarande höjden i respektive `catalog.json` för att lägga högsta punkten vid noll. Stenarnas ytor varierar något. Sätt sarkofaglocket 88 cm över basens origo och kistlocket cirka 46 cm över träkistans.
+- De första 257 tilläggen har pivot på underkant. För golven i de första 257 tilläggen anger du negativt Z motsvarande höjden i respektive `catalog.json` för att lägga högsta punkten vid noll. Stenarnas ytor varierar något. Sätt sarkofaglocket 88 cm över basens origo och kistlocket cirka 46 cm över träkistans.
 - `BP_*_Lit_01` i Assemblies ger lokalt ljus. Motsvarande SM är fristående modeller. Eldstäderna i Camp visar glöd eller aska. Fällorna, kistorna, dörrarna och spåren är statisk scenografi utan skade-, öppnings- eller annan spelmekanik.
 - Dra en `MI_Decal_*` från `Environment/Decals` till en yta. Rikta projektionen in mot underlaget. Börja med Decal Size X runt 5–10 cm för att minska genomslag på närliggande objekt. Y och Z styr utbredningen. För mindre märken som handavtryck kan 14 cm i Y och Z passa. Välj Fresh eller Dried för blod. Maskerna finns under `Textures/Decals`.
 - De större föremålen har förenklad kollision. Kontrollera passager i din egen karta och välj NoCollision för ren dekor vid behov.

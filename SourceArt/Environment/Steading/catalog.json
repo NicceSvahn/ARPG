@@ -1,0 +1,229 @@
+{
+ "SM_Granary_Raised_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    0,
+    1.48,
+    3.15,
+    2.44,
+    2.96
+   ],
+   [
+    0,
+    0,
+    3.43,
+    1.92,
+    2.6,
+    0.91
+   ]
+  ],
+  "size": [
+   399.74,
+   363.8,
+   453.98
+  ]
+ },
+ "SM_Granary_Raised_Snow_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    0,
+    1.48,
+    3.15,
+    2.44,
+    2.96
+   ],
+   [
+    0,
+    0,
+    3.43,
+    1.92,
+    2.6,
+    0.91
+   ]
+  ],
+  "size": [
+   415.5,
+   381.57,
+   454.0
+  ]
+ },
+ "SM_Steps_Granary_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    -0.594,
+    0.08,
+    1.409,
+    0.297,
+    0.16
+   ],
+   [
+    0,
+    -0.297,
+    0.16,
+    1.409,
+    0.297,
+    0.32
+   ],
+   [
+    0,
+    0.0,
+    0.24,
+    1.409,
+    0.297,
+    0.48
+   ],
+   [
+    0,
+    0.297,
+    0.32,
+    1.409,
+    0.297,
+    0.64
+   ],
+   [
+    0,
+    0.594,
+    0.4,
+    1.409,
+    0.297,
+    0.8
+   ]
+  ],
+  "size": [
+   141.22,
+   149.3,
+   84.65
+  ]
+ },
+ "SM_Beehive_Skep_01": {
+  "folder": "Props/Husbandry",
+  "collision": "round",
+  "size": [
+   54.74,
+   60.39,
+   56.42
+  ]
+ },
+ "SM_Apiary_Sheltered_01": {
+  "folder": "Architecture/Farm",
+  "collision": "box",
+  "size": [
+   215.8,
+   106.65,
+   153.37
+  ]
+ },
+ "SM_Dovecote_Octagonal_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    0,
+    1.023,
+    0.515,
+    0.515,
+    2.046
+   ],
+   [
+    0,
+    0,
+    2.564,
+    1.02,
+    1.02,
+    1.141
+   ]
+  ],
+  "size": [
+   144.6,
+   144.6,
+   441.3
+  ]
+ },
+ "SM_Churn_Butter_01": {
+  "folder": "Props/Husbandry",
+  "collision": "round",
+  "size": [
+   43.07,
+   43.06,
+   110.18
+  ]
+ },
+ "SM_Cheese_Rind_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   39.59,
+   39.59,
+   12.01
+  ]
+ },
+ "SM_Press_Cheese_01": {
+  "folder": "Props/Husbandry",
+  "collision": "box",
+  "size": [
+   114.0,
+   82.2,
+   148.0
+  ]
+ },
+ "SM_Rack_Cheese_01": {
+  "folder": "Props/Husbandry",
+  "collision": "box",
+  "size": [
+   178.8,
+   70.9,
+   171.7
+  ]
+ },
+ "SM_Sled_Runner_01": {
+  "folder": "Props/Husbandry",
+  "collision": "box",
+  "size": [
+   120.36,
+   265.1,
+   82.99
+  ]
+ },
+ "SM_Sled_Timber_01": {
+  "folder": "Props/Husbandry",
+  "collision": "box",
+  "size": [
+   120.36,
+   275.78,
+   121.04
+  ]
+ },
+ "SM_Harrow_Spike_01": {
+  "folder": "Props/Husbandry",
+  "collision": "box",
+  "size": [
+   168.8,
+   187.5,
+   34.1
+  ]
+ },
+ "SM_Rack_Hay_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    0,
+    1.02,
+    3.454,
+    0.434,
+    2.04
+   ]
+  ],
+  "size": [
+   366.1,
+   138.54,
+   213.9
+  ]
+ }
+}
