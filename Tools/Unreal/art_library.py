@@ -26,14 +26,28 @@ assert traces
 extra={}
 def add_pack(pack):
  ps=sorted(v['path'] for v in catalog.values() if v['pack']==pack)
- for i in range(0,len(ps),12):
-  extra[pack+' '+str(i//12+1)]=ps[i:i+12]
+ # Keep wide architecture and trees within the floor.
+ paths={d['path']:d for d in catalog.values() if d['pack']==pack}
+ row=1;width=0
+ for p in ps:
+  span=max(244,paths[p]['size'][0]+83)
+  key=pack+' '+str(row)
+  if width+span>6940 or len(extra.get(key,[]))>=12:
+   row+=1;width=0;key=pack+' '+str(row)
+  extra.setdefault(key,[]).append(p)
+  width+=span
 packs=sorted({v['pack'] for v in catalog.values()})
-for pack in packs:
- if pack!='Winter':add_pack(pack)
+original=['Aftermath','Camp','Crypt','Dungeon','Forge','Pantry','Tavern','Timber','Treasury','Vault','Village']
+for pack in original:
+ if pack in packs:add_pack(pack)
 for i in range(0,len(traces),10):
  extra['Decals '+str(i//10+1)]=traces[i:i+10]
-if 'Winter' in packs:add_pack('Winter')
+floor_kits={'Floor_'+k[3:-3]:k for k,d in catalog.items() if d['pack']=='Frostland'}
+order=['Winter','Croft','Taiga','March','Hearthside','Frostland','Steading']
+for pack in order+sorted(set(packs)-set(order+original)):
+ if pack in packs:add_pack(pack)
+ if pack=='Frostland' and floor_kits:
+  extra['Walkable']=['/Game/Art/Environment/Assemblies/BP_'+name+'_01' for name in floor_kits]
 def get(p):
  a=lib.load_asset(p)
  assert a,p
@@ -131,6 +145,7 @@ def mounts():
  'Torch_Mounted':[('Torch',-48.4,-20.4,46.4)]}
  for name,points in lighting.items():
   groups[name+'_Lit']=[('SM_'+name+'_01',0,0,0)]+[('Light',*p) for p in points]
+ for name,key in floor_kits.items():groups[name]=[(key,0,0,0)]
  for name,parts in groups.items():
   p=folder+'BP_'+name+'_01'
   if lib.does_asset_exist(p):continue
@@ -156,6 +171,7 @@ def mounts():
    else:
     comp.set_static_mesh(get(assets[k]))
     comp.set_collision_profile_name('BlockAllDynamic' if k in blocks|rounds else 'NoCollision')
+    if name in floor_kits:comp.set_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND,u.CollisionResponseType.ECR_BLOCK)
   u.BlueprintEditorLibrary.compile_blueprint(bp)
   save(bp)
   log(name)
@@ -167,6 +183,7 @@ def build():
  else:surfaces={k:get('/Game/Art/Materials/Instances/'+v+'/MI_'+k) for k,v in [('Slate','Stone'),('Limestone','Stone'),('Brass','Stone')]}
  collisions()
  groups=mounts()
+ if floor_kits:groups=groups[:-len(floor_kits)]
  world=u.EditorLoadingAndSavingUtils.new_blank_map(False)
  actors=u.get_editor_subsystem(u.EditorActorSubsystem)
  cube=get('/Engine/BasicShapes/Cube')
@@ -278,7 +295,10 @@ def verify():
   mi=get(path)
   assert projected[mi.get_name()].get_decal_material()==mi,path
   assert L.get_material_instance_texture_parameter_value(mi,'Mask').get_name().startswith('T_'+mi.get_name()[9:].split('_Fresh')[0].split('_Dried')[0].removesuffix('_01')+'_Mask'),path
- assert len([n for n in labels if n.startswith('BP_')])==14+len(lighting)
+ assert len([n for n in labels if n.startswith('BP_')])==14+len(lighting)+len(floor_kits)
+ for name in floor_kits:
+  a=next(a for a in actors if a.get_actor_label()=='BP_'+name+'_01')
+  assert a.get_component_by_class(u.StaticMeshComponent).get_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND)==u.CollisionResponseType.ECR_BLOCK,name
  for name,pts in lighting.items():
   a=next(a for a in actors if a.get_actor_label()=='BP_'+name+'_Lit_01')
   lights=a.get_components_by_class(u.PointLightComponent)

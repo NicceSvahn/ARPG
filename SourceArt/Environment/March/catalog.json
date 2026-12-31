@@ -1,0 +1,243 @@
+{
+ "SM_Wall_Fieldstone_200_01": {
+  "folder": "Architecture/Walls",
+  "collision": [
+   [
+    0,
+    0,
+    0.47,
+    2,
+    0.583,
+    0.94
+   ]
+  ],
+  "size": [
+   215.59,
+   86.08,
+   98.59
+  ]
+ },
+ "SM_Wall_Fieldstone_Snow_200_01": {
+  "folder": "Architecture/Walls",
+  "collision": [
+   [
+    0,
+    0,
+    0.47,
+    2,
+    0.583,
+    0.94
+   ]
+  ],
+  "size": [
+   210.38,
+   112.41,
+   111.59
+  ]
+ },
+ "SM_Wall_Fieldstone_400_01": {
+  "folder": "Architecture/Walls",
+  "collision": [
+   [
+    0,
+    0,
+    0.47,
+    4,
+    0.583,
+    0.94
+   ]
+  ],
+  "size": [
+   411.09,
+   87.2,
+   98.61
+  ]
+ },
+ "SM_Wall_Fieldstone_Snow_400_01": {
+  "folder": "Architecture/Walls",
+  "collision": [
+   [
+    0,
+    0,
+    0.47,
+    4,
+    0.583,
+    0.94
+   ]
+  ],
+  "size": [
+   414.91,
+   111.77,
+   111.51
+  ]
+ },
+ "SM_Wall_Fieldstone_Breach_400_01": {
+  "folder": "Architecture/Walls",
+  "collision": [
+   [
+    -1.393,
+    0,
+    0.44,
+    1.194,
+    0.593,
+    0.88
+   ],
+   [
+    1.393,
+    0,
+    0.44,
+    1.194,
+    0.593,
+    0.88
+   ]
+  ],
+  "size": [
+   404.46,
+   88.28,
+   98.6
+  ]
+ },
+ "SM_Corner_Fieldstone_01": {
+  "folder": "Architecture/Walls",
+  "collision": [
+   [
+    0,
+    0.723,
+    0.461,
+    1.989,
+    0.561,
+    0.922
+   ],
+   [
+    -0.784,
+    -0.531,
+    0.46,
+    0.567,
+    1.821,
+    0.921
+   ]
+  ],
+  "size": [
+   224.54,
+   259.72,
+   98.61
+  ]
+ },
+ "SM_Pier_Fieldstone_Ball_01": {
+  "folder": "Architecture/Pillars",
+  "collision": "box",
+  "size": [
+   78.59,
+   83.13,
+   210.7
+  ]
+ },
+ "SM_Pier_Fieldstone_Snow_01": {
+  "folder": "Architecture/Pillars",
+  "collision": "box",
+  "size": [
+   86.39,
+   90.25,
+   180.14
+  ]
+ },
+ "SM_Gate_Farm_Double_01": {
+  "folder": "Architecture/Gates",
+  "collision": "box",
+  "size": [
+   423.83,
+   83.38,
+   210.7
+  ]
+ },
+ "SM_Rampart_ArrowSlit_400_01": {
+  "folder": "Architecture/Fortifications",
+  "collision": [
+   [
+    0,
+    0,
+    1.981,
+    4,
+    0.919,
+    3.962
+   ]
+  ],
+  "size": [
+   400.83,
+   146.32,
+   393.38
+  ]
+ },
+ "SM_Rampart_Snow_400_01": {
+  "folder": "Architecture/Fortifications",
+  "collision": [
+   [
+    0,
+    0,
+    1.981,
+    4,
+    0.919,
+    3.962
+   ]
+  ],
+  "size": [
+   407.37,
+   189.09,
+   407.22
+  ]
+ },
+ "SM_Turret_Round_01": {
+  "folder": "Architecture/Fortifications",
+  "collision": "round",
+  "size": [
+   303.52,
+   308.98,
+   451.39
+  ]
+ },
+ "SM_Palisade_Oak_400_01": {
+  "folder": "Architecture/Fortifications",
+  "collision": [
+   [
+    0,
+    0,
+    1.321,
+    3.93,
+    0.361,
+    2.642
+   ]
+  ],
+  "size": [
+   393.25,
+   100.98,
+   317.43
+  ]
+ },
+ "SM_Palisade_Snow_400_01": {
+  "folder": "Architecture/Fortifications",
+  "collision": [
+   [
+    0,
+    0,
+    1.321,
+    3.93,
+    0.361,
+    2.642
+   ]
+  ],
+  "size": [
+   409.05,
+   100.75,
+   318.79
+  ]
+ },
+ "SM_Barricade_Road_01": {
+  "folder": "Architecture/Fortifications",
+  "collision": "box",
+  "size": [
+   344.53,
+   197.56,
+   134.31
+  ]
+ }
+}

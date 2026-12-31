@@ -1,0 +1,116 @@
+{
+ "SM_SnowDune_400_01": {
+  "folder": "Architecture/Floors",
+  "collision": [
+   [
+    0,
+    0,
+    -0.066,
+    4,
+    4,
+    0.132
+   ]
+  ],
+  "size": [
+   400.0,
+   400.0,
+   13.7
+  ],
+  "top_pivot": true
+ },
+ "SM_SnowThaw_400_01": {
+  "folder": "Architecture/Floors",
+  "collision": [
+   [
+    0,
+    0,
+    -0.066,
+    4,
+    4,
+    0.132
+   ]
+  ],
+  "size": [
+   400.0,
+   400.0,
+   13.7
+  ],
+  "top_pivot": true
+ },
+ "SM_SnowWagon_400_01": {
+  "folder": "Architecture/Floors",
+  "collision": [
+   [
+    0,
+    0,
+    -0.066,
+    4,
+    4,
+    0.132
+   ]
+  ],
+  "size": [
+   400.0,
+   400.0,
+   13.7
+  ],
+  "top_pivot": true
+ },
+ "SM_SnowIce_400_01": {
+  "folder": "Architecture/Floors",
+  "collision": [
+   [
+    0,
+    0,
+    -0.066,
+    4,
+    4,
+    0.132
+   ]
+  ],
+  "size": [
+   400.0,
+   400.0,
+   13.7
+  ],
+  "top_pivot": true
+ },
+ "SM_SnowNeedles_400_01": {
+  "folder": "Architecture/Floors",
+  "collision": [
+   [
+    0,
+    0,
+    -0.066,
+    4,
+    4,
+    0.132
+   ]
+  ],
+  "size": [
+   400.0,
+   400.0,
+   13.7
+  ],
+  "top_pivot": true
+ },
+ "SM_SnowCauseway_400_01": {
+  "folder": "Architecture/Floors",
+  "collision": [
+   [
+    0,
+    0,
+    -0.066,
+    4,
+    4,
+    0.132
+   ]
+  ],
+  "size": [
+   400.0,
+   400.0,
+   13.7
+  ],
+  "top_pivot": true
+ }
+}

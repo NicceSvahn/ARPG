@@ -43,6 +43,7 @@ tint('Slate','Rock','414347');tint('Basalt','Granite','302e31');tint('Silverston
 tint('Embers','Ember','ff9c36',2.45);tint('Mistglass','Ember','53849c',.584)
 tint('Verdigris','Granite','35494b');tint('GarnetCloth','Wine','76212b')
 instances=[];lights=[];bounds=[]
+flat_uv={}
 def begin():
  global verts,faces,ids
  verts=[];faces=[];ids=[]
@@ -114,7 +115,10 @@ def done(name,folder,collision='',ground=True):
     pos=V((x,y,z))
     u,v=across.dot(pos),grain.dot(pos)
    u+=.127;v+=.346
-   uv.data[i].uv=(u/size,v/size)
+   if k in flat_uv:
+    origin,width,height,vertical=flat_uv[k]
+    uv.data[i].uv=(.5+x/width,((z-origin) if vertical else y)/height+.5)
+   else:uv.data[i].uv=(u/size,v/size)
  bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bmesh.ops.triangulate(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
  b.context.view_layer.objects.active=ob;ob.select_set(True)
  # Explicit FBX hulls keep doorways passable. Input bounds use metres.

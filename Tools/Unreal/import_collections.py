@@ -12,6 +12,9 @@ for file in sorted(src.glob('*/catalog.json')):
   assert '..' not in folder and key.startswith('SM_')
   catalog[key]=dict(entry,pack=file.parent.name,path='/Game/Art/Environment/'+folder+'/'+key)
 
+legacy=set(json.loads((root/'Tools/Unreal/art_paths.json').read_text(encoding='utf-8-sig')).values())
+overlap=legacy.intersection(d['path'] for d in catalog.values())
+assert not overlap,('Duplicate destination in art_paths.json',overlap)
 def log(s):u.log('LIB '+str(s))
 lib=u.EditorAssetLibrary
 tools=u.AssetToolsHelpers.get_asset_tools()
@@ -35,12 +38,18 @@ def winter_materials():
    a.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_NORMALMAP)
   assert lib.save_loaded_asset(a,False)
  result={}
- for name,tex,c,r in [
+ recipes=[
   ('Snow','Winter/T_Powder',(.815,.909,1.),.81),
   ('Ice','Winter/T_Powder',(.314,.514,.63),.205),
   ('BogOak','Wood/T_Oak',(.132,.088,.064),.853),
   ('PineGrey','Wood/T_Oak',(.26,.193,.14),.879),
-  ('Break','Wood/T_Oak',(.514,.335,.203),.84)]:
+  ('Break','Wood/T_Oak',(.514,.335,.203),.84)]
+ shades=json.loads((root/'Tools/Blender/northern.json').read_text(encoding='utf-8-sig'))
+ for key,(family,rgb) in shades.items():
+  tex={'Olive':'Organic/T_Hide','Rock':'Stone/T_Stone','Tea':'Fabric/T_Weave','Plaster':'Stone/T_Stone','Wine':'Fabric/T_Weave'}[family]
+  recipes.append((key,tex,tuple((v/255.)**2.2*1.35 for v in bytes.fromhex(rgb)),.85))
+ for name,tex,c,r in recipes:
+  if name in shades:mi='/Game/Art/Materials/Instances/North'
   path=mi+'/MI_'+name
   result[name]=path
   if lib.does_asset_exist(path):continue
@@ -55,6 +64,35 @@ def winter_materials():
   L.set_material_instance_scalar_parameter_value(inst,'Roughness',r)
   L.update_material_instance(inst)
   assert lib.save_loaded_asset(inst,False)
+ for folder in ['Hearthside','Frostland']:
+  target='/Game/Art/Textures/'+folder
+  for f in sorted((src/folder).glob('T_*.png')):
+   name=f.stem[2:]
+   if name.endswith('_Normal'):continue
+   for suffix in ['','_Normal']:
+    tn=f.stem+suffix
+    if lib.does_asset_exist(target+'/'+tn):continue
+    t=u.AssetImportTask();t.automated=True;t.save=False;t.filename=str(f.with_name(tn+'.png'));t.destination_path=target
+    tools.import_asset_tasks([t])
+    a=lib.load_asset(target+'/'+tn)
+    if suffix:
+     a.set_editor_property('srgb',False)
+     a.set_editor_property('compression_settings',u.TextureCompressionSettings.TC_NORMALMAP)
+    assert lib.save_loaded_asset(a,False)
+   mi='/Game/Art/Materials/Instances/'+folder
+   path=mi+'/MI_'+name
+   result[name]=path
+   if lib.does_asset_exist(path):continue
+   inst=tools.create_asset('MI_'+name,mi,u.MaterialInstanceConstant,u.MaterialInstanceConstantFactoryNew())
+   L.set_material_instance_parent(inst,master)
+   for key,suffix in [('Albedo',''),('Normal','_Normal')]:
+    a=lib.load_asset(target+'/'+f.stem+suffix)
+    L.set_material_instance_texture_parameter_value(inst,key,a)
+    assert L.get_material_instance_texture_parameter_value(inst,key)==a
+   L.set_material_instance_vector_parameter_value(inst,'Tint',u.LinearColor(1.,1.,1.,1.))
+   L.set_material_instance_scalar_parameter_value(inst,'Roughness',.79)
+   L.update_material_instance(inst)
+   assert lib.save_loaded_asset(inst,False)
  return result
 def ingest():
  # Without -Pack= this only imports missing assets. A named pack refreshes that collection.
@@ -104,7 +142,8 @@ def check():
   m=lib.load_asset(d['path'])
   assert m and m.static_materials and all(s.material_interface for s in m.static_materials),k
   b=m.get_bounds()
-  assert abs(b.origin.z-b.box_extent.z)<1.1,(k,b)
+  expected_z=-b.box_extent.z if d.get('top_pivot') else b.box_extent.z
+  assert abs(b.origin.z-expected_z)<1.1,(k,b)
   assert all(abs(v*2-e)<1.5 for v,e in zip(b.box_extent.to_tuple(),d['size'])),(k,b,d['size'])
   if isinstance(d['collision'],list):assert sms.get_convex_collision_count(m)==len(d['collision']),k
   assert bool(sms.get_simple_collision_count(m)+sms.get_convex_collision_count(m))==bool(d['collision']),k

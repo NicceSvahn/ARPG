@@ -1,0 +1,236 @@
+{
+ "SM_Spruce_Sapling_01": {
+  "folder": "Nature/Conifers",
+  "collision": "",
+  "size": [
+   138.57,
+   124.96,
+   252.03
+  ]
+ },
+ "SM_Spruce_Sapling_Snow_01": {
+  "folder": "Nature/Conifers",
+  "collision": "",
+  "size": [
+   143.69,
+   157.41,
+   252.03
+  ]
+ },
+ "SM_Spruce_Broad_01": {
+  "folder": "Nature/Conifers",
+  "collision": [
+   [
+    0,
+    0,
+    1.45831,
+    0.26726,
+    0.26726,
+    2.91662
+   ]
+  ],
+  "size": [
+   359.32,
+   337.0,
+   581.03
+  ]
+ },
+ "SM_Spruce_Broad_Snow_01": {
+  "folder": "Nature/Conifers",
+  "collision": [
+   [
+    0,
+    0,
+    1.45831,
+    0.26726,
+    0.26726,
+    2.91662
+   ]
+  ],
+  "size": [
+   356.89,
+   363.08,
+   581.04
+  ]
+ },
+ "SM_Spruce_Tall_01": {
+  "folder": "Nature/Conifers",
+  "collision": [
+   [
+    0,
+    0,
+    2.34936,
+    0.43055999999999994,
+    0.43055999999999994,
+    4.69872
+   ]
+  ],
+  "size": [
+   409.15,
+   401.96,
+   936.05
+  ]
+ },
+ "SM_Spruce_Tall_Snow_01": {
+  "folder": "Nature/Conifers",
+  "collision": [
+   [
+    0,
+    0,
+    2.34936,
+    0.43055999999999994,
+    0.43055999999999994,
+    4.69872
+   ]
+  ],
+  "size": [
+   430.38,
+   378.39,
+   936.05
+  ]
+ },
+ "SM_Spruce_Wind_01": {
+  "folder": "Nature/Conifers",
+  "collision": [
+   [
+    0,
+    0,
+    1.68923,
+    0.30958,
+    0.30958,
+    3.37846
+   ]
+  ],
+  "size": [
+   278.17,
+   322.45,
+   673.06
+  ]
+ },
+ "SM_Spruce_Wind_Snow_01": {
+  "folder": "Nature/Conifers",
+  "collision": [
+   [
+    0,
+    0,
+    1.68923,
+    0.30958,
+    0.30958,
+    3.37846
+   ]
+  ],
+  "size": [
+   252.34,
+   315.36,
+   673.07
+  ]
+ },
+ "SM_Juniper_Heath_01": {
+  "folder": "Nature/Understory",
+  "collision": "",
+  "size": [
+   172.58,
+   189.6,
+   78.41
+  ]
+ },
+ "SM_Juniper_Snow_01": {
+  "folder": "Nature/Understory",
+  "collision": "",
+  "size": [
+   198.95,
+   150.27,
+   80.17
+  ]
+ },
+ "SM_Snag_Dry_01": {
+  "folder": "Nature/Deadwood",
+  "collision": [
+   [
+    0,
+    0,
+    1.36,
+    0.391,
+    0.391,
+    2.72
+   ]
+  ],
+  "size": [
+   179.92,
+   199.5,
+   523.08
+  ]
+ },
+ "SM_Snag_Rime_01": {
+  "folder": "Nature/Deadwood",
+  "collision": [
+   [
+    0,
+    0,
+    1.36,
+    0.391,
+    0.391,
+    2.72
+   ]
+  ],
+  "size": [
+   208.65,
+   181.48,
+   521.62
+  ]
+ },
+ "SM_Stump_Forest_Cut_01": {
+  "folder": "Nature/Deadwood",
+  "collision": "round",
+  "size": [
+   131.0,
+   134.2,
+   46.93
+  ]
+ },
+ "SM_Stump_Forest_Snow_01": {
+  "folder": "Nature/Deadwood",
+  "collision": "round",
+  "size": [
+   150.25,
+   139.55,
+   59.62
+  ]
+ },
+ "SM_Log_Fallen_Moss_01": {
+  "folder": "Nature/Deadwood",
+  "collision": [
+   [
+    0,
+    0,
+    0.219,
+    3.376,
+    0.391,
+    0.439
+   ]
+  ],
+  "size": [
+   341.08,
+   59.13,
+   69.93
+  ]
+ },
+ "SM_Log_Fallen_Frost_01": {
+  "folder": "Nature/Deadwood",
+  "collision": [
+   [
+    0,
+    0,
+    0.219,
+    3.376,
+    0.391,
+    0.439
+   ]
+  ],
+  "size": [
+   419.71,
+   94.22,
+   70.66
+  ]
+ }
+}
