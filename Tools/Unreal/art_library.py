@@ -43,7 +43,8 @@ for pack in original:
 for i in range(0,len(traces),10):
  extra['Decals '+str(i//10+1)]=traces[i:i+10]
 floor_kits={'Floor_'+k[3:-3]:k for k,d in catalog.items() if d['pack']=='Frostland'}
-order=['Winter','Croft','Taiga','March','Hearthside','Frostland','Steading','Strand','Weavery','Boreal','Bakehouse']
+order=['Winter','Croft','Taiga','March','Hearthside','Frostland','Steading','Strand','Weavery','Boreal','Bakehouse','Crossing']
+bridges={}
 for pack in order+sorted(set(packs)-set(order+original)):
  if pack in packs:add_pack(pack)
  if pack=='Frostland' and floor_kits:
@@ -52,6 +53,10 @@ for pack in order+sorted(set(packs)-set(order+original)):
   docks={'Floor_'+k[3:-3]:k for k in sorted(catalog) if k.startswith('SM_Jetty_') and k.endswith('_400_01')}
   floor_kits.update(docks)
   extra['Jetties']=['/Game/Art/Environment/Assemblies/BP_'+name+'_01' for name in docks]
+ if pack=='Crossing' and pack in packs:
+  bridges={'Floor_'+k[3:-3]:k for k in sorted(catalog) if k.startswith('SM_Bridge_') and k.endswith('_400_01')}
+  floor_kits.update(bridges)
+  extra['Bridges']=['/Game/Art/Environment/Assemblies/BP_'+name+'_01' for name in bridges]
 def get(p):
  a=lib.load_asset(p)
  assert a,p
@@ -149,7 +154,7 @@ def mounts():
  'Torch_Mounted':[('Torch',-48.4,-20.4,46.4)]}
  for name,points in lighting.items():
   groups[name+'_Lit']=[('SM_'+name+'_01',0,0,0)]+[('Light',*p) for p in points]
- for name,key in floor_kits.items():groups[name]=[(key,0,0,0)]
+ for name,key in floor_kits.items():groups[name]=[(key,0,0,-200 if name in bridges else 0)]
  for name,parts in groups.items():
   p=folder+'BP_'+name+'_01'
   if lib.does_asset_exist(p):continue
@@ -175,7 +180,15 @@ def mounts():
    else:
     comp.set_static_mesh(get(assets[k]))
     comp.set_collision_profile_name('BlockAllDynamic' if k in blocks|rounds else 'NoCollision')
-    if name in floor_kits:comp.set_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND,u.CollisionResponseType.ECR_BLOCK)
+    if name in bridges:
+     comp.set_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND,u.CollisionResponseType.ECR_IGNORE)
+     _,walk=component(pivot,u.BoxComponent,'WalkSurface')
+     setp(walk,relative_location=u.Vector(0,0,-4),mobility=u.ComponentMobility.MOVABLE,generate_overlap_events=False)
+     walk.set_box_extent(u.Vector(200,121,4))
+     walk.set_collision_enabled(u.CollisionEnabled.QUERY_ONLY)
+     walk.set_collision_response_to_all_channels(u.CollisionResponseType.ECR_IGNORE)
+     walk.set_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND,u.CollisionResponseType.ECR_BLOCK)
+    elif name in floor_kits:comp.set_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND,u.CollisionResponseType.ECR_BLOCK)
   u.BlueprintEditorLibrary.compile_blueprint(bp)
   save(bp)
   log(name)
@@ -302,7 +315,7 @@ def verify():
  assert len([n for n in labels if n.startswith('BP_')])==14+len(lighting)+len(floor_kits)
  for name in floor_kits:
   a=next(a for a in actors if a.get_actor_label()=='BP_'+name+'_01')
-  assert a.get_component_by_class(u.StaticMeshComponent).get_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND)==u.CollisionResponseType.ECR_BLOCK,name
+  assert a.get_component_by_class(u.BoxComponent if name in bridges else u.StaticMeshComponent).get_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND)==u.CollisionResponseType.ECR_BLOCK,name
  for name,pts in lighting.items():
   a=next(a for a in actors if a.get_actor_label()=='BP_'+name+'_Lit_01')
   lights=a.get_components_by_class(u.PointLightComponent)

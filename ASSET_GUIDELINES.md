@@ -58,6 +58,13 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 55–56 | Weavery | 16 | Vävstol, väggbonader, färgkar, torkställning, garn, tygrullar och redskap |
 | 57–58 | Boreal | 17 | Björkar, vindfällen med tickor, klipphyllor, flyttblock, rassten, ormbunkar, lingonris och svamp |
 | 59–60 | Bakehouse | 15 | Valvugnar, bakbänk, torkstång, spannmålslåda, bagarskylt, handkvarn, bakredskap och bakverk |
+| 61–62 | Crossing | 14 | Stenvalv, bockbro, täckt bro, brofästen, tullkur, vägbommar och klockor |
+| 63 | Bridges | 8 BP | Gångbara brodelar med separata klickytor |
+
+### Broar
+
+- Sök efter `BP_Floor_Bridge` under `Environment/Assemblies`. Placera sektionerna med 400 cm mellanrum längs lokala X och Z i nivå med vägen. På en WFC-ruta ryms fem delar, exempelvis två brofästen och tre valv. Vänd det andra brofästet ett halvt varv så att de breda ändarna vetter mot land.
+- Gångytan fångar `MovementGround` under taket. Se till att banans navigationsvolym täcker hela bron. För rena modeller i `Architecture/Bridges` ligger pivoten 200 cm under gångytan. Tullbommen är två separata statiska modeller i uppfällt och nedfällt läge.
 
 ### Bagarstuga
 
