@@ -1,0 +1,146 @@
+{
+ "SM_Print_Botanical_Fern_01": {
+  "folder": "Decorations/Paintings",
+  "collision": "",
+  "size": [
+   97.2,
+   12.8,
+   120.2
+  ]
+ },
+ "SM_Print_Botanical_Rowan_01": {
+  "folder": "Decorations/Paintings",
+  "collision": "",
+  "size": [
+   97.2,
+   12.8,
+   120.2
+  ]
+ },
+ "SM_Book_Herbal_01": {
+  "folder": "Props/Apothecary",
+  "collision": "",
+  "size": [
+   70.09,
+   55.66,
+   15.33
+  ]
+ },
+ "SM_Cabinet_HerbDrawers_01": {
+  "folder": "Furniture/Cabinets",
+  "collision": "box",
+  "size": [
+   187.32,
+   79.45,
+   160.3
+  ]
+ },
+ "SM_Weights_Brass_01": {
+  "folder": "Props/Apothecary",
+  "collision": "",
+  "size": [
+   45.68,
+   19.1,
+   13.97
+  ]
+ },
+ "SM_Balance_Herb_01": {
+  "folder": "Props/Apothecary",
+  "collision": "",
+  "size": [
+   115.79,
+   33.58,
+   83.13
+  ]
+ },
+ "SM_Jar_Gilt_01": {
+  "folder": "Props/Apothecary",
+  "collision": "",
+  "size": [
+   22.67,
+   23.18,
+   35.6
+  ]
+ },
+ "SM_Shelf_HerbJars_01": {
+  "folder": "Furniture/Shelves",
+  "collision": "box",
+  "size": [
+   150.61,
+   34.1,
+   84.38
+  ]
+ },
+ "SM_Press_Herbarium_01": {
+  "folder": "Props/Apothecary",
+  "collision": "",
+  "size": [
+   61.8,
+   52.05,
+   34.7
+  ]
+ },
+ "SM_Herbs_Potted_Sage_01": {
+  "folder": "Nature/Garden",
+  "collision": "",
+  "size": [
+   76.11,
+   64.99,
+   82.13
+  ]
+ },
+ "SM_Herbs_Potted_Heather_01": {
+  "folder": "Nature/Garden",
+  "collision": "",
+  "size": [
+   78.91,
+   66.34,
+   81.55
+  ]
+ },
+ "SM_Bundle_Yarrow_01": {
+  "folder": "Props/Apothecary",
+  "collision": "",
+  "size": [
+   58.16,
+   62.43,
+   71.53
+  ]
+ },
+ "SM_Rack_HangingHerbs_01": {
+  "folder": "Props/Apothecary",
+  "collision": "",
+  "size": [
+   218.15,
+   64.93,
+   81.65
+  ]
+ },
+ "SM_Bed_Herb_01": {
+  "folder": "Nature/Garden",
+  "collision": "box",
+  "size": [
+   261.0,
+   140.0,
+   79.17
+  ]
+ },
+ "SM_Bed_Herb_Snow_01": {
+  "folder": "Nature/Garden",
+  "collision": "box",
+  "size": [
+   267.15,
+   142.35,
+   60.77
+  ]
+ },
+ "SM_Can_Watering_01": {
+  "folder": "Nature/Garden",
+  "collision": "",
+  "size": [
+   108.82,
+   44.97,
+   66.83
+  ]
+ }
+}

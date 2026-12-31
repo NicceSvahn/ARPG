@@ -116,7 +116,8 @@ def done(name,folder,collision='',ground=True):
     u,v=across.dot(pos),grain.dot(pos)
    u+=.127;v+=.346
    if k in flat_uv:
-    origin,width,height,vertical=flat_uv[k]
+    origin,width,height,vertical,*offset=flat_uv[k]
+    if offset:x-=offset[0]
     uv.data[i].uv=(.5+x/width,((z-origin) if vertical else y)/height+.5)
    else:uv.data[i].uv=(u/size,v/size)
  bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bmesh.ops.triangulate(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()

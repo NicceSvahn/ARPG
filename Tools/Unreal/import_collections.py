@@ -64,7 +64,7 @@ def winter_materials():
   L.set_material_instance_scalar_parameter_value(inst,'Roughness',r)
   L.update_material_instance(inst)
   assert lib.save_loaded_asset(inst,False)
- for folder in ['Hearthside','Frostland']:
+ for folder in ['Hearthside','Frostland','Herbalist']:
   target='/Game/Art/Textures/'+folder
   for f in sorted((src/folder).glob('T_*.png')):
    name=f.stem[2:]

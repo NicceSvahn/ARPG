@@ -60,6 +60,12 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 59–60 | Bakehouse | 15 | Valvugnar, bakbänk, torkstång, spannmålslåda, bagarskylt, handkvarn, bakredskap och bakverk |
 | 61–62 | Crossing | 14 | Stenvalv, bockbro, täckt bro, brofästen, tullkur, vägbommar och klockor |
 | 63 | Bridges | 8 BP | Gångbara brodelar med separata klickytor |
+| 64–65 | Herbalist | 16 | Örtbäddar, krukor, torkställning, lådskåp, våg, vikter, växtpress, örtabok och tavlor |
+
+### Örthandlare
+
+- Kombinera `SM_Cabinet_HerbDrawers_01` och `SM_Shelf_HerbJars_01` med redskap från `Props/Apothecary`. Sök efter `Print_Botanical` för de två motiven som återkommer i `SM_Book_Herbal_01`.
+- I `Nature/Garden` finns odlingsbäddar med och utan snö, krukväxter och vattenkanna. Bäddarna har enkel kollision. Låt det finnas en gång mellan raderna.
 
 ### Broar
 
