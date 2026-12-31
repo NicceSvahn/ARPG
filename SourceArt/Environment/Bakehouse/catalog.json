@@ -1,0 +1,180 @@
+{
+ "SM_Oven_Vaulted_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    0,
+    1.141,
+    2.136,
+    1.823,
+    2.282
+   ],
+   [
+    0,
+    0.438,
+    2.696,
+    0.621,
+    0.665,
+    0.828
+   ]
+  ],
+  "size": [
+   228.49,
+   222.0,
+   316.75
+  ]
+ },
+ "SM_Oven_Vaulted_Snow_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    0,
+    1.141,
+    2.136,
+    1.823,
+    2.282
+   ],
+   [
+    0,
+    0.438,
+    2.696,
+    0.621,
+    0.665,
+    0.828
+   ]
+  ],
+  "size": [
+   282.26,
+   236.19,
+   326.91
+  ]
+ },
+ "SM_Peel_Bread_01": {
+  "folder": "Props/Baking",
+  "collision": "",
+  "size": [
+   229.2,
+   50.4,
+   10.74
+  ]
+ },
+ "SM_Quern_Rotary_01": {
+  "folder": "Props/Baking",
+  "collision": "round",
+  "size": [
+   75.2,
+   75.2,
+   50.0
+  ]
+ },
+ "SM_Trough_Kneading_01": {
+  "folder": "Props/Baking",
+  "collision": "box",
+  "size": [
+   141.41,
+   71.4,
+   36.11
+  ]
+ },
+ "SM_Sieve_Flour_01": {
+  "folder": "Props/Baking",
+  "collision": "",
+  "size": [
+   47.59,
+   47.58,
+   14.4
+  ]
+ },
+ "SM_Crispbread_Rye_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   44.8,
+   45.23,
+   3.3
+  ]
+ },
+ "SM_Rack_Crispbread_01": {
+  "folder": "Props/Baking",
+  "collision": "",
+  "size": [
+   226.8,
+   66.08,
+   66.4
+  ]
+ },
+ "SM_Pie_Hearth_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   49.38,
+   48.77,
+   15.51
+  ]
+ },
+ "SM_Board_SpiralBuns_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   79.75,
+   51.5,
+   14.57
+  ]
+ },
+ "SM_Scoop_Flour_01": {
+  "folder": "Props/Baking",
+  "collision": "",
+  "size": [
+   62.2,
+   22.8,
+   13.7
+  ]
+ },
+ "SM_Bin_Grain_01": {
+  "folder": "Props/Baking",
+  "collision": "box",
+  "size": [
+   146.6,
+   89.2,
+   102.2
+  ]
+ },
+ "SM_Sign_Baker_01": {
+  "folder": "Decorations/Signs",
+  "collision": "",
+  "size": [
+   160.2,
+   24.65,
+   140.25
+  ]
+ },
+ "SM_Bench_Kneading_01": {
+  "folder": "Furniture/Workbenches",
+  "collision": [
+   [
+    0,
+    0,
+    0.47,
+    2.195,
+    1.111,
+    0.94
+   ]
+  ],
+  "size": [
+   221.96,
+   111.5,
+   119.3
+  ]
+ },
+ "SM_Bowl_Proofing_01": {
+  "folder": "Props/Baking",
+  "collision": "",
+  "size": [
+   58.39,
+   59.88,
+   32.22
+  ]
+ }
+}

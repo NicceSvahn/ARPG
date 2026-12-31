@@ -57,6 +57,12 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 54 | Jetties | 2 BP | Bryggor med stöd för klickförflyttning |
 | 55–56 | Weavery | 16 | Vävstol, väggbonader, färgkar, torkställning, garn, tygrullar och redskap |
 | 57–58 | Boreal | 17 | Björkar, vindfällen med tickor, klipphyllor, flyttblock, rassten, ormbunkar, lingonris och svamp |
+| 59–60 | Bakehouse | 15 | Valvugnar, bakbänk, torkstång, spannmålslåda, bagarskylt, handkvarn, bakredskap och bakverk |
+
+### Bagarstuga
+
+- Placera `SM_Oven_Vaulted_01` mot en vägg eller använd `SM_Oven_Vaulted_Snow_01` utomhus. Båda ugnarna är kalla och har statisk ved under bakhällen. Lämna utrymme för den drygt två meter långa brödspaden.
+- Kombinera `SM_Bench_Kneading_01` med `SM_Rack_Crispbread_01` på väggen. Sök i `Props/Baking` för lösa redskap och `Props/Food` för bakverk. Bagarskylten har motiv på båda sidor.
 
 ### Skogsbryn
 
