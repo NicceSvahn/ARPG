@@ -56,6 +56,12 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 52–53 | Strand | 15 | Klinkbyggda båtar, bryggor, åra, nät, mjärde, fiskställning, vinsch, ankare, flöten, pollare och kaveldun |
 | 54 | Jetties | 2 BP | Bryggor med stöd för klickförflyttning |
 | 55–56 | Weavery | 16 | Vävstol, väggbonader, färgkar, torkställning, garn, tygrullar och redskap |
+| 57–58 | Boreal | 17 | Björkar, vindfällen med tickor, klipphyllor, flyttblock, rassten, ormbunkar, lingonris och svamp |
+
+### Skogsbryn
+
+- Blanda `Birch_Bare`, `Birch_Snow` eller `Birch_Autumn` med granar från Taiga. Stammar och vindfällen har enkel kollision. Låga växter, svampar och rassten är dekorativa.
+- Sök efter `Nature/Outcrops` för klipphyllor och block. Sänk ned foten något i sluttningar och dölj möten med `Scree`, `Lingonberry` och `Fern`. Snövarianterna använder samma pudersnö som ruinerna.
 
 ### Vävstuga
 

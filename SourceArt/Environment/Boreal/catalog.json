@@ -1,0 +1,266 @@
+{
+ "SM_Boulder_Moss_01": {
+  "folder": "Nature/Outcrops",
+  "collision": "round",
+  "size": [
+   270.12,
+   217.17,
+   178.14
+  ]
+ },
+ "SM_Ledge_Moss_01": {
+  "folder": "Nature/Outcrops",
+  "collision": [
+   [
+    -1.349,
+    0.089,
+    0.924,
+    1.784,
+    1.682,
+    1.848
+   ],
+   [
+    0.092,
+    0.133,
+    1.096,
+    1.378,
+    1.571,
+    2.192
+   ],
+   [
+    1.615,
+    0.16,
+    0.693,
+    1.612,
+    1.464,
+    1.386
+   ],
+   [
+    0,
+    -0.741,
+    0.33,
+    4.2,
+    0.751,
+    0.66
+   ]
+  ],
+  "size": [
+   530.25,
+   307.92,
+   286.62
+  ]
+ },
+ "SM_Scree_Lichen_01": {
+  "folder": "Nature/Outcrops",
+  "collision": "",
+  "size": [
+   296.01,
+   149.84,
+   34.65
+  ]
+ },
+ "SM_Boulder_Snow_01": {
+  "folder": "Nature/Outcrops",
+  "collision": "round",
+  "size": [
+   271.83,
+   250.5,
+   190.16
+  ]
+ },
+ "SM_Ledge_Snow_01": {
+  "folder": "Nature/Outcrops",
+  "collision": [
+   [
+    -1.349,
+    0.089,
+    0.924,
+    1.784,
+    1.682,
+    1.848
+   ],
+   [
+    0.092,
+    0.133,
+    1.096,
+    1.378,
+    1.571,
+    2.192
+   ],
+   [
+    1.615,
+    0.16,
+    0.693,
+    1.612,
+    1.464,
+    1.386
+   ],
+   [
+    0,
+    -0.741,
+    0.33,
+    4.2,
+    0.751,
+    0.66
+   ]
+  ],
+  "size": [
+   532.05,
+   299.56,
+   296.46
+  ]
+ },
+ "SM_Scree_Snow_01": {
+  "folder": "Nature/Outcrops",
+  "collision": "",
+  "size": [
+   278.41,
+   166.44,
+   31.0
+  ]
+ },
+ "SM_Birch_Bare_01": {
+  "folder": "Nature/Deciduous",
+  "collision": [
+   [
+    0,
+    0,
+    2.1083399999999997,
+    0.346,
+    0.346,
+    4.216679999999999
+   ]
+  ],
+  "size": [
+   427.25,
+   412.05,
+   720.69
+  ]
+ },
+ "SM_Birch_Snow_01": {
+  "folder": "Nature/Deciduous",
+  "collision": [
+   [
+    0,
+    0,
+    2.40822,
+    0.412,
+    0.412,
+    4.81644
+   ]
+  ],
+  "size": [
+   475.2,
+   455.54,
+   808.56
+  ]
+ },
+ "SM_Birch_Autumn_01": {
+  "folder": "Nature/Deciduous",
+  "collision": [
+   [
+    0,
+    0,
+    1.925046,
+    0.31,
+    0.31,
+    3.850092
+   ]
+  ],
+  "size": [
+   398.44,
+   359.39,
+   667.53
+  ]
+ },
+ "SM_Fern_Lady_01": {
+  "folder": "Nature/Understory",
+  "collision": "",
+  "size": [
+   141.51,
+   194.21,
+   80.39
+  ]
+ },
+ "SM_Fern_Winter_01": {
+  "folder": "Nature/Understory",
+  "collision": "",
+  "size": [
+   179.39,
+   127.29,
+   43.32
+  ]
+ },
+ "SM_Lingonberry_01": {
+  "folder": "Nature/Understory",
+  "collision": "",
+  "size": [
+   129.89,
+   142.91,
+   53.0
+  ]
+ },
+ "SM_Lingonberry_Snow_01": {
+  "folder": "Nature/Understory",
+  "collision": "",
+  "size": [
+   134.5,
+   147.09,
+   52.02
+  ]
+ },
+ "SM_Mushrooms_Bolete_01": {
+  "folder": "Nature/Understory",
+  "collision": "",
+  "size": [
+   64.6,
+   56.66,
+   34.13
+  ]
+ },
+ "SM_Mushrooms_FlyAgaric_01": {
+  "folder": "Nature/Understory",
+  "collision": "",
+  "size": [
+   65.92,
+   61.42,
+   37.64
+  ]
+ },
+ "SM_Log_Birch_01": {
+  "folder": "Nature/Deadwood",
+  "collision": [
+   [
+    0,
+    0,
+    0.251,
+    3.027,
+    0.49,
+    0.502
+   ]
+  ],
+  "size": [
+   308.9,
+   78.82,
+   58.35
+  ]
+ },
+ "SM_Log_Birch_Snow_01": {
+  "folder": "Nature/Deadwood",
+  "collision": [
+   [
+    0,
+    0,
+    0.251,
+    3.027,
+    0.49,
+    0.502
+   ]
+  ],
+  "size": [
+   315.76,
+   100.64,
+   62.63
+  ]
+ }
+}
