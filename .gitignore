@@ -43,9 +43,7 @@
 *.VC.opendb
 .vsconfig
 
-# Precompiled Assets
-SourceArt/**/*.png
-SourceArt/**/*.tga
+!SourceArt/**/*.obj
 
 # Binary Files
 Binaries/*
@@ -82,3 +80,14 @@ GenerateAndBuild.local.ps1
 #Server files
 ServerBuild/**
 *.log
+
+# Blender backups and generated files
+*.blend[0-9]*
+*.blend@
+*.blend~
+**/blendcache_*/
+**/__pycache__/
+*.pyc
+SourceArt/Previews/
+SourceArt/Temp/
+SourceArt/Cache/
