@@ -43,7 +43,8 @@ for pack in original:
 for i in range(0,len(traces),10):
  extra['Decals '+str(i//10+1)]=traces[i:i+10]
 floor_kits={'Floor_'+k[3:-3]:k for k,d in catalog.items() if d['pack']=='Frostland'}
-order=['Winter','Croft','Taiga','March','Hearthside','Frostland','Steading','Strand','Weavery','Boreal','Bakehouse','Crossing','Herbalist','Bathhouse']
+order=['Winter','Croft','Taiga','March','Hearthside','Frostland','Steading','Strand','Weavery','Boreal','Bakehouse','Crossing','Herbalist','Bathhouse','Homestead']
+cabins={}
 bridges={}
 for pack in order+sorted(set(packs)-set(order+original)):
  if pack in packs:add_pack(pack)
@@ -57,6 +58,9 @@ for pack in order+sorted(set(packs)-set(order+original)):
   bridges={'Floor_'+k[3:-3]:k for k in sorted(catalog) if k.startswith('SM_Bridge_') and k.endswith('_400_01')}
   floor_kits.update(bridges)
   extra['Bridges']=['/Game/Art/Environment/Assemblies/BP_'+name+'_01' for name in bridges]
+ if pack=='Homestead' and pack in packs:
+  cabins={'Cabin_Turf':'','Cabin_Turf_Snow':'_Snow'}
+  extra['Cabins']=['/Game/Art/Environment/Assemblies/BP_'+name+'_01' for name in cabins]
 def get(p):
  a=lib.load_asset(p)
  assert a,p
@@ -155,6 +159,21 @@ def mounts():
  for name,points in lighting.items():
   groups[name+'_Lit']=[('SM_'+name+'_01',0,0,0)]+[('Light',*p) for p in points]
  for name,key in floor_kits.items():groups[name]=[(key,0,0,-200 if name in bridges else 0)]
+ for name,suffix in cabins.items():
+  def part(key,wide=True):return 'SM_'+key+suffix+('_400' if wide else '')+'_01'
+  # Resolve imported handedness from the projecting sill and the cut ends.
+  front=1 if get(assets[part('LogBay_Window')]).get_bounds().origin.y>0 else -1
+  joint=part('LogJoint_Cross',False)
+  o=get(assets[joint]).get_bounds().origin
+  first=math.degrees(math.atan2(1 if o.y>0 else -1,1 if o.x>0 else -1))
+  pieces=[(part('LogBay_Entry'),0,200*front,0,0),(part('LogBay_Blind'),0,-200*front,0,180),
+          (part('Porch_LogBay',False),0,268*front,0,0),(part('Roof_Turf'),0,0,250,0)]
+  for side in (-1,1):
+   pieces.append((part('LogBay_Window'),200*side,0,0,-front*side*90))
+   pieces.append((part('LogGable_Sun'),0,200*side,300,0 if side==front else 180))
+   for end in (-1,1):
+    pieces.append((joint,200*side,200*end,0,math.degrees(math.atan2(end,side))-first))
+  groups[name]=pieces
  for name,parts in groups.items():
   p=folder+'BP_'+name+'_01'
   if lib.does_asset_exist(p):continue
@@ -167,10 +186,11 @@ def mounts():
    sub.rename_subobject(handle,u.Text(title))
    return handle,funcs.get_object_for_blueprint(funcs.get_data(handle),bp)
   pivot,_=component(h,u.SceneComponent,'Anchor')
-  for i,(k,x,y,z) in enumerate(parts):
+  for i,(k,x,y,z,*angles) in enumerate(parts):
    lit=k=='Light'
    _,comp=component(pivot,u.PointLightComponent if lit else u.StaticMeshComponent,'Part_'+str(i))
    setp(comp,relative_location=u.Vector(x,y,z),mobility=u.ComponentMobility.MOVABLE)
+   if angles:setp(comp,relative_rotation=u.Rotator(0,0,angles[0]))
    if lit and name[:-4] in lighting:
     cool=name.startswith('Lantern_Mist')
     power=97. if name.startswith('Lantern') else 310.
@@ -200,6 +220,7 @@ def build():
  else:surfaces={k:get('/Game/Art/Materials/Instances/'+v+'/MI_'+k) for k,v in [('Slate','Stone'),('Limestone','Stone'),('Brass','Stone')]}
  collisions()
  groups=mounts()
+ if cabins:groups=groups[:-len(cabins)]
  if floor_kits:groups=groups[:-len(floor_kits)]
  world=u.EditorLoadingAndSavingUtils.new_blank_map(False)
  actors=u.get_editor_subsystem(u.EditorActorSubsystem)
@@ -312,7 +333,7 @@ def verify():
   mi=get(path)
   assert projected[mi.get_name()].get_decal_material()==mi,path
   assert L.get_material_instance_texture_parameter_value(mi,'Mask').get_name().startswith('T_'+mi.get_name()[9:].split('_Fresh')[0].split('_Dried')[0].removesuffix('_01')+'_Mask'),path
- assert len([n for n in labels if n.startswith('BP_')])==14+len(lighting)+len(floor_kits)
+ assert len([n for n in labels if n.startswith('BP_')])==14+len(lighting)+len(floor_kits)+len(cabins)
  for name in floor_kits:
   a=next(a for a in actors if a.get_actor_label()=='BP_'+name+'_01')
   assert a.get_component_by_class(u.BoxComponent if name in bridges else u.StaticMeshComponent).get_collision_response_to_channel(u.CollisionChannel.ECC_MOVEMENT_GROUND)==u.CollisionResponseType.ECR_BLOCK,name

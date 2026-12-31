@@ -62,6 +62,13 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 63 | Bridges | 8 BP | Gångbara brodelar med separata klickytor |
 | 64–65 | Herbalist | 16 | Örtbäddar, krukor, torkställning, lådskåp, våg, vikter, växtpress, örtabok och tavlor |
 | 66–67 | Bathhouse | 16 | Träkar, bastulavar, bastuugn, björkris, tvättställ, vikskärm och tvättredskap |
+| 68–69 | Homestead | 15 | Timmerfack, knutar, gavlar, farstukvistar, torvtak och dörr |
+| 70 | Cabins | 2 BP | Öppna timmerstugor med och utan snö |
+
+### Timmerstuga
+
+- Dra in `BP_Cabin_Turf_01` eller `BP_Cabin_Turf_Snow_01` på befintligt golv. Stugorna har öppen entré och saknar eget golv. Yttermåttet mellan väggarnas mittlinjer är 400 × 400 cm. Lämna extra plats framför farstukvisten.
+- För egen planlösning finns delarna i `Architecture/Logwork`. Placera väggar med 400 cm mellan mittpunkterna längs en rak vägg. Placera gaveln 300 cm och taket 250 cm över marken. Förläng längs nocken med 400 cm per takdel. Använd `Door_LogBay_Madder` i mitten av öppningen för en stängd fasad.
 
 ### Badstuga
 

@@ -1,0 +1,237 @@
+{
+ "SM_LogBay_Blind_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "box",
+  "size": [
+   400,
+   39.45,
+   300
+  ]
+ },
+ "SM_LogBay_Window_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "box",
+  "size": [
+   400,
+   52.7,
+   300
+  ]
+ },
+ "SM_LogBay_Entry_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": [
+   [
+    -1.4,
+    0,
+    1.5,
+    1.2,
+    0.338,
+    3
+   ],
+   [
+    1.4,
+    0,
+    1.5,
+    1.2,
+    0.338,
+    3
+   ],
+   [
+    0,
+    0,
+    2.681,
+    1.601,
+    0.37,
+    0.638
+   ]
+  ],
+  "size": [
+   400,
+   52.25,
+   300
+  ]
+ },
+ "SM_LogBay_Blind_Snow_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "box",
+  "size": [
+   400,
+   71.74,
+   300
+  ]
+ },
+ "SM_LogBay_Window_Snow_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "box",
+  "size": [
+   400,
+   70.65,
+   300
+  ]
+ },
+ "SM_LogBay_Entry_Snow_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": [
+   [
+    -1.4,
+    0,
+    1.5,
+    1.2,
+    0.338,
+    3
+   ],
+   [
+    1.4,
+    0,
+    1.5,
+    1.2,
+    0.338,
+    3
+   ],
+   [
+    0,
+    0,
+    2.681,
+    1.601,
+    0.37,
+    0.638
+   ]
+  ],
+  "size": [
+   400,
+   69.36,
+   300
+  ]
+ },
+ "SM_LogJoint_Cross_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "box",
+  "size": [
+   59.73,
+   59.31,
+   300.95
+  ]
+ },
+ "SM_LogJoint_Cross_Snow_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "box",
+  "size": [
+   60.22,
+   61.25,
+   305.74
+  ]
+ },
+ "SM_LogGable_Sun_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "",
+  "size": [
+   404.08,
+   44.86,
+   142.45
+  ]
+ },
+ "SM_LogGable_Sun_Snow_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "",
+  "size": [
+   404.08,
+   47.32,
+   142.45
+  ]
+ },
+ "SM_Roof_Turf_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "",
+  "size": [
+   509.52,
+   400,
+   225.9
+  ]
+ },
+ "SM_Roof_Turf_Snow_400_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "",
+  "size": [
+   512.62,
+   400,
+   229.01
+  ]
+ },
+ "SM_Door_LogBay_Madder_160_01": {
+  "folder": "Architecture/Logwork",
+  "collision": "box",
+  "size": [
+   159.7,
+   25.5,
+   231.0
+  ]
+ },
+ "SM_Porch_LogBay_01": {
+  "folder": "Architecture/Logwork",
+  "collision": [
+   [
+    -1.206,
+    -0.516,
+    1.24,
+    0.249,
+    0.249,
+    2.48
+   ],
+   [
+    1.206,
+    -0.516,
+    1.24,
+    0.249,
+    0.249,
+    2.48
+   ],
+   [
+    0,
+    0,
+    2.666,
+    2.963,
+    1.497,
+    0.251
+   ]
+  ],
+  "size": [
+   301.9,
+   162.18,
+   307.03
+  ]
+ },
+ "SM_Porch_LogBay_Snow_01": {
+  "folder": "Architecture/Logwork",
+  "collision": [
+   [
+    -1.206,
+    -0.516,
+    1.24,
+    0.249,
+    0.249,
+    2.48
+   ],
+   [
+    1.206,
+    -0.516,
+    1.24,
+    0.249,
+    0.249,
+    2.48
+   ],
+   [
+    0,
+    0,
+    2.666,
+    2.963,
+    1.497,
+    0.251
+   ]
+  ],
+  "size": [
+   312.41,
+   167.51,
+   318.2
+  ]
+ }
+}
