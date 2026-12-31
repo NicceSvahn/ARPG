@@ -1,0 +1,258 @@
+{
+ "SM_Chisel_Bevel_01": {
+  "folder": "Props/Carpentry",
+  "collision": "",
+  "size": [
+   41.75,
+   6.6,
+   6.43
+  ]
+ },
+ "SM_Plane_Jack_01": {
+  "folder": "Props/Carpentry",
+  "collision": "",
+  "size": [
+   43.9,
+   15.0,
+   24.08
+  ]
+ },
+ "SM_Saw_Frame_01": {
+  "folder": "Props/Carpentry",
+  "collision": "",
+  "size": [
+   95.96,
+   57.21,
+   7.14
+  ]
+ },
+ "SM_Auger_Hand_01": {
+  "folder": "Props/Carpentry",
+  "collision": "",
+  "size": [
+   44.2,
+   46.25,
+   6.9
+  ]
+ },
+ "SM_Square_Joiner_01": {
+  "folder": "Props/Carpentry",
+  "collision": "",
+  "size": [
+   53.0,
+   42.0,
+   3.9
+  ]
+ },
+ "SM_Shavings_Plane_01": {
+  "folder": "Debris/Wood",
+  "collision": "",
+  "size": [
+   60.14,
+   38.24,
+   5.92
+  ]
+ },
+ "SM_Bench_Joiner_01": {
+  "folder": "Furniture/Workbenches",
+  "collision": [
+   [
+    0,
+    0,
+    0.477,
+    2.341,
+    0.924,
+    0.954
+   ],
+   [
+    -0.711,
+    -0.578,
+    0.696,
+    0.564,
+    0.292,
+    0.526
+   ]
+  ],
+  "size": [
+   235.9,
+   121.75,
+   96.4
+  ]
+ },
+ "SM_Bench_Joiner_Busy_01": {
+  "folder": "Furniture/Workbenches",
+  "collision": [
+   [
+    0,
+    0,
+    0.477,
+    2.341,
+    0.924,
+    0.954
+   ],
+   [
+    -0.711,
+    -0.578,
+    0.696,
+    0.564,
+    0.292,
+    0.526
+   ]
+  ],
+  "size": [
+   235.9,
+   121.75,
+   127.98
+  ]
+ },
+ "SM_Lathe_Treadle_01": {
+  "folder": "Furniture/Workbenches",
+  "collision": [
+   [
+    0,
+    0,
+    0.597,
+    1.941,
+    0.522,
+    1.194
+   ],
+   [
+    -0.834,
+    0.321,
+    1.287,
+    0.157,
+    0.171,
+    2.568
+   ]
+  ],
+  "size": [
+   209.07,
+   98.75,
+   262.5
+  ]
+ },
+ "SM_Horse_Saw_01": {
+  "folder": "Props/Carpentry",
+  "collision": "box",
+  "size": [
+   46.35,
+   113.97,
+   82.98
+  ]
+ },
+ "SM_Horses_Cutting_01": {
+  "folder": "Furniture/Workbenches",
+  "collision": [
+   [
+    0,
+    0,
+    0.87,
+    3.126,
+    0.822,
+    0.14
+   ],
+   [
+    -0.886,
+    0,
+    0.405,
+    0.386,
+    1.014,
+    0.811
+   ],
+   [
+    0.886,
+    0,
+    0.405,
+    0.386,
+    1.014,
+    0.811
+   ]
+  ],
+  "size": [
+   316.4,
+   113.97,
+   99.92
+  ]
+ },
+ "SM_Stack_Sawn_01": {
+  "folder": "Props/Storage",
+  "collision": [
+   [
+    0,
+    0,
+    0.58,
+    3.477,
+    1.116,
+    1.16
+   ]
+  ],
+  "size": [
+   388.76,
+   123.0,
+   116.63
+  ]
+ },
+ "SM_Stack_Sawn_Snow_01": {
+  "folder": "Props/Storage",
+  "collision": [
+   [
+    0,
+    0,
+    0.58,
+    3.477,
+    1.116,
+    1.16
+   ]
+  ],
+  "size": [
+   390.59,
+   161.15,
+   138.57
+  ]
+ },
+ "SM_Rack_Joiner_01": {
+  "folder": "Props/Carpentry",
+  "collision": "",
+  "size": [
+   213.6,
+   23.75,
+   112.3
+  ]
+ },
+ "SM_Toolbox_Latched_01": {
+  "folder": "Props/Carpentry",
+  "collision": [
+   [
+    0,
+    0,
+    0.188,
+    0.891,
+    0.429,
+    0.376
+   ]
+  ],
+  "size": [
+   91.11,
+   49.9,
+   52.03
+  ]
+ },
+ "SM_Toolbox_Open_01": {
+  "folder": "Props/Carpentry",
+  "collision": [
+   [
+    0,
+    0,
+    0.188,
+    0.891,
+    0.429,
+    0.376
+   ]
+  ],
+  "size": [
+   91.11,
+   69.58,
+   77.44
+  ]
+ }
+}

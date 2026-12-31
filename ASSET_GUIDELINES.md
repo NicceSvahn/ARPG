@@ -64,6 +64,12 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 66–67 | Bathhouse | 16 | Träkar, bastulavar, bastuugn, björkris, tvättställ, vikskärm och tvättredskap |
 | 68–69 | Homestead | 15 | Timmerfack, knutar, gavlar, farstukvistar, torvtak och dörr |
 | 70 | Cabins | 2 BP | Öppna timmerstugor med och utan snö |
+| 71–72 | Joinery | 16 | Hyvelbänkar, trampsvarv, sågbockar, brädstaplar, verktygslådor och lösa verktyg |
+
+### Snickarverkstad
+
+- `SM_Bench_Joiner_01` har en fri skiva cirka 95 cm över golvet. `SM_Bench_Joiner_Busy_01` har samma mått med fastspänt trä, hyvel och spån. Trampsvarven är en statisk modell.
+- Sök efter `Props/Carpentry` för redskap och lådor. Kombinera `SM_Horses_Cutting_01` med `SM_Stack_Sawn_01` eller snövarianten utomhus. `SM_Shavings_Plane_01` under `Debris/Wood` saknar kollision.
 
 ### Timmerstuga
 
