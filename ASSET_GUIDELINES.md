@@ -61,6 +61,12 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 61–62 | Crossing | 14 | Stenvalv, bockbro, täckt bro, brofästen, tullkur, vägbommar och klockor |
 | 63 | Bridges | 8 BP | Gångbara brodelar med separata klickytor |
 | 64–65 | Herbalist | 16 | Örtbäddar, krukor, torkställning, lådskåp, våg, vikter, växtpress, örtabok och tavlor |
+| 66–67 | Bathhouse | 16 | Träkar, bastulavar, bastuugn, björkris, tvättställ, vikskärm och tvättredskap |
+
+### Badstuga
+
+- Sök efter `Props/Bathing` för träkar och lösa föremål. Det tomma karet har separata kollisionsformer för botten och väggarna. Det fyllda karet och tvättbaljan har statiska vattenytor.
+- Kombinera `SM_Stove_Sauna_01` med `SM_Bench_Sauna_Tiered_01` och `SM_Screen_Linen_01`. Tvättstället finns även som färdig möbel med kanna, fat och handduk. På `SM_Line_Laundry_01` har bara stolparna kollision.
 
 ### Örthandlare
 
