@@ -1,0 +1,164 @@
+{
+ "SM_Hanging_Hearth_01": {
+  "folder": "Decorations/Textiles",
+  "collision": "",
+  "size": [
+   177.2,
+   28.25,
+   227.77
+  ]
+ },
+ "SM_Hanging_Fjord_01": {
+  "folder": "Decorations/Textiles",
+  "collision": "",
+  "size": [
+   208.2,
+   28.24,
+   258.3
+  ]
+ },
+ "SM_Hanging_Wheat_01": {
+  "folder": "Decorations/Textiles",
+  "collision": "",
+  "size": [
+   113.6,
+   28.24,
+   249.29
+  ]
+ },
+ "SM_Shuttle_Boat_01": {
+  "folder": "Props/Weaving",
+  "collision": "",
+  "size": [
+   52.4,
+   12.4,
+   7.14
+  ]
+ },
+ "SM_Loom_WarpWeighted_01": {
+  "folder": "Furniture/Workbenches",
+  "collision": [
+   [
+    0,
+    0,
+    1.111,
+    2.145,
+    0.676,
+    2.222
+   ]
+  ],
+  "size": [
+   233.2,
+   118.0,
+   223.86
+  ]
+ },
+ "SM_Bobbin_Indigo_01": {
+  "folder": "Props/Weaving",
+  "collision": "",
+  "size": [
+   14.6,
+   14.6,
+   21.6
+  ]
+ },
+ "SM_Rack_DyedThread_01": {
+  "folder": "Props/Weaving",
+  "collision": "box",
+  "size": [
+   106.97,
+   63.3,
+   72.1
+  ]
+ },
+ "SM_Yarn_Madder_01": {
+  "folder": "Props/Weaving",
+  "collision": "",
+  "size": [
+   31.54,
+   26.93,
+   17.5
+  ]
+ },
+ "SM_Basket_Yarn_01": {
+  "folder": "Props/Weaving",
+  "collision": "round",
+  "size": [
+   64.99,
+   64.63,
+   57.9
+  ]
+ },
+ "SM_Shears_Tailor_01": {
+  "folder": "Props/Weaving",
+  "collision": "",
+  "size": [
+   38.7,
+   18.88,
+   4.2
+  ]
+ },
+ "SM_Hoop_Embroidery_01": {
+  "folder": "Props/Weaving",
+  "collision": "",
+  "size": [
+   46.98,
+   46.96,
+   2.85
+  ]
+ },
+ "SM_Bolt_Woad_01": {
+  "folder": "Decorations/Textiles",
+  "collision": "",
+  "size": [
+   126.2,
+   26.99,
+   26.2
+  ]
+ },
+ "SM_Bolts_Stacked_01": {
+  "folder": "Decorations/Textiles",
+  "collision": "box",
+  "size": [
+   135.6,
+   49.99,
+   45.7
+  ]
+ },
+ "SM_Vat_Woad_01": {
+  "folder": "Props/Weaving",
+  "collision": "round",
+  "size": [
+   111.68,
+   113.05,
+   129.4
+  ]
+ },
+ "SM_Rack_DyedLinen_01": {
+  "folder": "Props/Weaving",
+  "collision": [
+   [
+    0,
+    0,
+    0.97,
+    2.911,
+    0.267,
+    1.94
+   ]
+  ],
+  "size": [
+   314.4,
+   102.4,
+   198.4
+  ]
+ },
+ "SM_Swift_Skein_01": {
+  "folder": "Props/Weaving",
+  "collision": "round",
+  "size": [
+   80.0,
+   72.38,
+   129.7
+  ]
+ }
+}

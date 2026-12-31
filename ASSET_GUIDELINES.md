@@ -55,6 +55,12 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 50–51 | Steading | 14 | Härbren, trappa, biodling, duvslag, mejeri, slädar, höhässja och harv |
 | 52–53 | Strand | 15 | Klinkbyggda båtar, bryggor, åra, nät, mjärde, fiskställning, vinsch, ankare, flöten, pollare och kaveldun |
 | 54 | Jetties | 2 BP | Bryggor med stöd för klickförflyttning |
+| 55–56 | Weavery | 16 | Vävstol, väggbonader, färgkar, torkställning, garn, tygrullar och redskap |
+
+### Vävstuga
+
+- Placera `SM_Loom_WarpWeighted_01` vid en vägg med plats framför varptyngderna. Kombinera med `SM_Wheel_Spinning_01` och `SM_Swift_Skein_01`. Sök efter `Props/Weaving` för de mindre redskapen. Sax, skyttel och broderiram går att lägga direkt på en bordsskiva.
+- Matcha bonaderna `Hanging_Hearth`, `Hanging_Fjord` och `Hanging_Wheat` med mattorna Hearth, Fjord respektive RunnerReed. De delar material med Hearthside. Bygg Hearthside före Weavery vid nygenerering från källkod.
 
 ### Strand och fiske
 
