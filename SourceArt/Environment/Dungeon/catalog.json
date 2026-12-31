@@ -1,0 +1,146 @@
+{
+ "SM_Padlock_Iron_01": {
+  "folder": "Props/Prison",
+  "collision": "",
+  "size": [
+   18.5,
+   9.2,
+   25.18
+  ]
+ },
+ "SM_Keys_Warden_01": {
+  "folder": "Props/Prison",
+  "collision": "",
+  "size": [
+   34.15,
+   27.9,
+   2.78
+  ]
+ },
+ "SM_Chain_Hanging_01": {
+  "folder": "Props/Prison",
+  "collision": "",
+  "size": [
+   8.75,
+   8.75,
+   184.7
+  ]
+ },
+ "SM_Hook_Butcher_01": {
+  "folder": "Props/Prison",
+  "collision": "",
+  "size": [
+   19.27,
+   17.58,
+   206.45
+  ]
+ },
+ "SM_Manacles_Wall_01": {
+  "folder": "Props/Prison",
+  "collision": "",
+  "size": [
+   116.0,
+   20.85,
+   125.33
+  ]
+ },
+ "SM_Shackle_Ball_01": {
+  "folder": "Props/Prison",
+  "collision": "",
+  "size": [
+   99.79,
+   34.75,
+   26.84
+  ]
+ },
+ "SM_Cage_Gibbet_01": {
+  "folder": "Props/Prison",
+  "collision": "round",
+  "size": [
+   104.4,
+   106.2,
+   269.48
+  ]
+ },
+ "SM_Stocks_Pillory_01": {
+  "folder": "Props/Prison",
+  "collision": "box",
+  "size": [
+   232.0,
+   80.0,
+   165.0
+  ]
+ },
+ "SM_Gate_Portcullis_01": {
+  "folder": "Architecture/Gates",
+  "collision": "box",
+  "size": [
+   255.6,
+   13.95,
+   325.3
+  ]
+ },
+ "SM_Gate_Cell_01": {
+  "folder": "Architecture/Gates",
+  "collision": "box",
+  "size": [
+   180.0,
+   20.6,
+   240.0
+  ]
+ },
+ "SM_Grate_Floor_01": {
+  "folder": "Architecture/Floors",
+  "collision": "box",
+  "size": [
+   131.4,
+   132.0,
+   10.05
+  ]
+ },
+ "SM_Grate_Cistern_01": {
+  "folder": "Architecture/Floors",
+  "collision": "round",
+  "size": [
+   136.55,
+   136.5,
+   16.81
+  ]
+ },
+ "SM_Trap_Spikes_Flush_01": {
+  "folder": "Props/Traps",
+  "collision": "box",
+  "size": [
+   153.4,
+   151.0,
+   16.6
+  ]
+ },
+ "SM_Trap_Spikes_Raised_01": {
+  "folder": "Props/Traps",
+  "collision": "box",
+  "size": [
+   153.4,
+   151.0,
+   79.1
+  ]
+ },
+ "SM_Trap_Jaw_01": {
+  "folder": "Props/Traps",
+  "collision": "",
+  "size": [
+   121.18,
+   74.14,
+   14.0
+  ]
+ },
+ "SM_Rack_Stretching_01": {
+  "folder": "Props/Prison",
+  "collision": "box",
+  "size": [
+   248.99,
+   143.48,
+   99.0
+  ]
+ }
+}

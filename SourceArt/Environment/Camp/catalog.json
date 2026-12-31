@@ -1,0 +1,206 @@
+{
+ "SM_Lantern_Amber_01": {
+  "folder": "Lighting/Lanterns",
+  "collision": "",
+  "size": [
+   30.2,
+   30.2,
+   60.66
+  ]
+ },
+ "SM_Lantern_Mist_01": {
+  "folder": "Lighting/Lanterns",
+  "collision": "",
+  "size": [
+   30.2,
+   30.2,
+   60.66
+  ]
+ },
+ "SM_Lantern_Dark_01": {
+  "folder": "Lighting/Lanterns",
+  "collision": "",
+  "size": [
+   30.2,
+   30.2,
+   60.66
+  ]
+ },
+ "SM_Lantern_Bracket_01": {
+  "folder": "Lighting/Lanterns",
+  "collision": "",
+  "size": [
+   30.2,
+   70.3,
+   103.8
+  ]
+ },
+ "SM_LampPost_Single_01": {
+  "folder": "Lighting/Lanterns",
+  "collision": [
+   [
+    0,
+    0,
+    1.47,
+    0.201,
+    0.2,
+    2.94
+   ]
+  ],
+  "size": [
+   107.09,
+   37.78,
+   327.0
+  ]
+ },
+ "SM_LampPost_Double_01": {
+  "folder": "Lighting/Lanterns",
+  "collision": [
+   [
+    0,
+    0,
+    1.47,
+    0.201,
+    0.2,
+    2.94
+   ]
+  ],
+  "size": [
+   184.78,
+   37.78,
+   327.0
+  ]
+ },
+ "SM_Brazier_Low_01": {
+  "folder": "Lighting/Hearth",
+  "collision": "round",
+  "size": [
+   79.37,
+   78.79,
+   71.44
+  ]
+ },
+ "SM_Brazier_Watch_01": {
+  "folder": "Lighting/Hearth",
+  "collision": "round",
+  "size": [
+   79.37,
+   78.79,
+   132.44
+  ]
+ },
+ "SM_Brazier_Spent_01": {
+  "folder": "Lighting/Hearth",
+  "collision": "round",
+  "size": [
+   79.37,
+   78.79,
+   132.44
+  ]
+ },
+ "SM_Logs_Stack_01": {
+  "folder": "Props/Camp",
+  "collision": "box",
+  "size": [
+   115.64,
+   91.74,
+   71.81
+  ]
+ },
+ "SM_Firewood_Bound_01": {
+  "folder": "Props/Camp",
+  "collision": "",
+  "size": [
+   88.36,
+   57.5,
+   26.69
+  ]
+ },
+ "SM_Campfire_Ash_01": {
+  "folder": "Lighting/Hearth",
+  "collision": "",
+  "size": [
+   145.19,
+   150.6,
+   36.36
+  ]
+ },
+ "SM_Campfire_Embers_01": {
+  "folder": "Lighting/Hearth",
+  "collision": "",
+  "size": [
+   143.98,
+   146.15,
+   36.0
+  ]
+ },
+ "SM_Tent_Ridge_01": {
+  "folder": "Props/Camp",
+  "collision": [
+   [
+    -1.131,
+    0,
+    0.525,
+    0.633,
+    3.221,
+    1.05
+   ],
+   [
+    1.131,
+    0,
+    0.525,
+    0.633,
+    3.221,
+    1.05
+   ],
+   [
+    0,
+    -1.651,
+    1.162,
+    0.117,
+    0.117,
+    2.324
+   ],
+   [
+    0,
+    1.651,
+    1.162,
+    0.117,
+    0.117,
+    2.324
+   ]
+  ],
+  "size": [
+   369.36,
+   385.22,
+   243.42
+  ]
+ },
+ "SM_Bedroll_Packed_01": {
+  "folder": "Props/Camp",
+  "collision": "",
+  "size": [
+   75.0,
+   27.8,
+   27.8
+  ]
+ },
+ "SM_Bedroll_Open_01": {
+  "folder": "Props/Camp",
+  "collision": "",
+  "size": [
+   76.8,
+   200.22,
+   27.8
+  ]
+ },
+ "SM_Drum_March_01": {
+  "folder": "Props/Camp",
+  "collision": "",
+  "size": [
+   70.45,
+   70.45,
+   101.16
+  ]
+ }
+}

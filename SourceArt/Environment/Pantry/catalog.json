@@ -1,0 +1,218 @@
+{
+ "SM_Loaf_Scored_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   41.2,
+   18.8,
+   15.43
+  ]
+ },
+ "SM_Basket_Woven_01": {
+  "folder": "Props/Storage",
+  "collision": "",
+  "size": [
+   67.39,
+   67.39,
+   33.16
+  ]
+ },
+ "SM_Basket_Bread_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   67.39,
+   67.39,
+   40.76
+  ]
+ },
+ "SM_Cheese_Cut_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   41.05,
+   40.88,
+   13.5
+  ]
+ },
+ "SM_Cheese_Wheels_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   39.47,
+   39.47,
+   23.1
+  ]
+ },
+ "SM_Apple_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   10.8,
+   10.33,
+   12.74
+  ]
+ },
+ "SM_Dish_Apples_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   45.8,
+   45.8,
+   26.94
+  ]
+ },
+ "SM_Sausage_Link_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   30.53,
+   22.39,
+   6.2
+  ]
+ },
+ "SM_Board_Supper_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   79.55,
+   44.24,
+   17.73
+  ]
+ },
+ "SM_Fish_River_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   42.3,
+   16.2,
+   9.16
+  ]
+ },
+ "SM_Board_Catch_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   66.08,
+   59.0,
+   15.39
+  ]
+ },
+ "SM_Ham_Cured_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   26.42,
+   26.39,
+   54.03
+  ]
+ },
+ "SM_Rack_Smokehouse_01": {
+  "folder": "Props/Food",
+  "collision": "",
+  "size": [
+   172.2,
+   35.49,
+   62.54
+  ]
+ },
+ "SM_Cauldron_Iron_01": {
+  "folder": "Props/Cookware",
+  "collision": "",
+  "size": [
+   58.79,
+   50.2,
+   62.89
+  ]
+ },
+ "SM_Cauldron_Copper_01": {
+  "folder": "Props/Cookware",
+  "collision": "",
+  "size": [
+   58.79,
+   50.2,
+   62.89
+  ]
+ },
+ "SM_Cauldron_Stew_01": {
+  "folder": "Props/Cookware",
+  "collision": "",
+  "size": [
+   61.32,
+   50.2,
+   62.89
+  ]
+ },
+ "SM_Tripod_Cooking_01": {
+  "folder": "Props/Cookware",
+  "collision": "round",
+  "size": [
+   133.69,
+   116.83,
+   158.28
+  ]
+ },
+ "SM_Skillet_01": {
+  "folder": "Props/Cookware",
+  "collision": "",
+  "size": [
+   74.89,
+   37.6,
+   15.48
+  ]
+ },
+ "SM_Bowl_Elm_01": {
+  "folder": "Props/Cookware",
+  "collision": "",
+  "size": [
+   24.2,
+   24.2,
+   11.1
+  ]
+ },
+ "SM_Bowl_Pot_01": {
+  "folder": "Props/Cookware",
+  "collision": "",
+  "size": [
+   24.2,
+   24.2,
+   11.1
+  ]
+ },
+ "SM_Mortar_Pestle_01": {
+  "folder": "Props/Cookware",
+  "collision": "",
+  "size": [
+   28.46,
+   26.2,
+   31.24
+  ]
+ },
+ "SM_Pin_Rolling_01": {
+  "folder": "Props/Cookware",
+  "collision": "",
+  "size": [
+   53.6,
+   11.6,
+   11.6
+  ]
+ },
+ "SM_Sack_Tied_01": {
+  "folder": "Props/Storage",
+  "collision": "round",
+  "size": [
+   58.03,
+   44.42,
+   71.5
+  ]
+ },
+ "SM_Sacks_Cluster_01": {
+  "folder": "Props/Storage",
+  "collision": "round",
+  "size": [
+   105.65,
+   99.01,
+   76.18
+  ]
+ }
+}

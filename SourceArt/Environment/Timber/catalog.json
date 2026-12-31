@@ -1,0 +1,248 @@
+{
+ "SM_Wall_Timber_100_01": {
+  "folder": "Architecture/Walls",
+  "collision": "box",
+  "size": [
+   100.2,
+   38.2,
+   319.15
+  ]
+ },
+ "SM_Wall_Timber_200_01": {
+  "folder": "Architecture/Walls",
+  "collision": "box",
+  "size": [
+   200.2,
+   37.93,
+   319.15
+  ]
+ },
+ "SM_Wall_Timber_400_01": {
+  "folder": "Architecture/Walls",
+  "collision": "box",
+  "size": [
+   400.2,
+   38.24,
+   319.15
+  ]
+ },
+ "SM_Window_Lattice_Dark_01": {
+  "folder": "Architecture/Windows",
+  "collision": "",
+  "size": [
+   149.2,
+   28.85,
+   155.8
+  ]
+ },
+ "SM_Window_Lattice_Warm_01": {
+  "folder": "Architecture/Windows",
+  "collision": "",
+  "size": [
+   149.2,
+   28.85,
+   155.8
+  ]
+ },
+ "SM_Shutter_Oak_01": {
+  "folder": "Architecture/Windows",
+  "collision": "",
+  "size": [
+   56.5,
+   14.4,
+   129.9
+  ]
+ },
+ "SM_Wall_Lattice_400_01": {
+  "folder": "Architecture/Walls",
+  "collision": [
+   [
+    0,
+    0,
+    1.6,
+    4,
+    0.34,
+    3.2
+   ]
+  ],
+  "size": [
+   400.2,
+   59.9,
+   319.15
+  ]
+ },
+ "SM_Wall_Passage_400_01": {
+  "folder": "Architecture/Walls",
+  "collision": [
+   [
+    -1.4,
+    0,
+    1.6,
+    1.2,
+    0.381,
+    3.2
+   ],
+   [
+    1.4,
+    0,
+    1.6,
+    1.2,
+    0.381,
+    3.2
+   ],
+   [
+    0,
+    0,
+    2.839,
+    1.587,
+    0.319,
+    0.718
+   ]
+  ],
+  "size": [
+   400.2,
+   46.95,
+   319.9
+  ]
+ },
+ "SM_Door_Ironbound_160_01": {
+  "folder": "Architecture/Doors",
+  "collision": "box",
+  "size": [
+   158.2,
+   26.85,
+   246.2
+  ]
+ },
+ "SM_Post_Braced_320_01": {
+  "folder": "Architecture/Beams",
+  "collision": [
+   [
+    0,
+    0,
+    1.6,
+    0.269,
+    0.269,
+    3.2
+   ]
+  ],
+  "size": [
+   164.3,
+   30.2,
+   320.0
+  ]
+ },
+ "SM_Gable_Timber_400_01": {
+  "folder": "Architecture/Roofs",
+  "collision": "",
+  "size": [
+   400,
+   23.8,
+   166.87
+  ]
+ },
+ "SM_Roof_Shingles_400_01": {
+  "folder": "Architecture/Roofs",
+  "collision": "",
+  "size": [
+   452.33,
+   400.1,
+   215.2
+  ]
+ },
+ "SM_Roof_Shingles_200_01": {
+  "folder": "Architecture/Roofs",
+  "collision": "",
+  "size": [
+   452.05,
+   200.1,
+   215.2
+  ]
+ },
+ "SM_Chimney_Double_01": {
+  "folder": "Architecture/Roofs",
+  "collision": "box",
+  "size": [
+   87.8,
+   87.8,
+   281.7
+  ]
+ },
+ "SM_Awning_Shop_01": {
+  "folder": "Architecture/Trim",
+  "collision": "",
+  "size": [
+   378.9,
+   146.83,
+   89.12
+  ]
+ },
+ "SM_Boardwalk_200_01": {
+  "folder": "Architecture/Floors",
+  "collision": "box",
+  "size": [
+   200.0,
+   139.2,
+   18.4
+  ]
+ },
+ "SM_Boardwalk_400_01": {
+  "folder": "Architecture/Floors",
+  "collision": "box",
+  "size": [
+   400.0,
+   139.2,
+   18.4
+  ]
+ },
+ "SM_Steps_Stone_5Rise_01": {
+  "folder": "Architecture/Stairs",
+  "collision": [
+   [
+    0,
+    -0.608,
+    0.08,
+    1.84,
+    0.302,
+    0.16
+   ],
+   [
+    0,
+    -0.304,
+    0.16,
+    1.84,
+    0.302,
+    0.32
+   ],
+   [
+    0,
+    0.0,
+    0.24,
+    1.84,
+    0.302,
+    0.48
+   ],
+   [
+    0,
+    0.304,
+    0.32,
+    1.84,
+    0.302,
+    0.64
+   ],
+   [
+    0,
+    0.608,
+    0.4,
+    1.84,
+    0.302,
+    0.8
+   ]
+  ],
+  "size": [
+   183.6,
+   151.9,
+   80.0
+  ]
+ }
+}

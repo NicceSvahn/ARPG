@@ -1,0 +1,155 @@
+{
+ "SM_Gravestone_Seal_01": {
+  "folder": "Props/Burial",
+  "collision": "box",
+  "size": [
+   94.24,
+   47.75,
+   122.3
+  ]
+ },
+ "SM_Gravestone_Cross_01": {
+  "folder": "Props/Burial",
+  "collision": "box",
+  "size": [
+   94.52,
+   47.84,
+   152.0
+  ]
+ },
+ "SM_Marker_Pauper_01": {
+  "folder": "Props/Burial",
+  "collision": "",
+  "size": [
+   81.69,
+   38.58,
+   132.97
+  ]
+ },
+ "SM_Cairn_Fieldstone_01": {
+  "folder": "Props/Burial",
+  "collision": "round",
+  "size": [
+   122.08,
+   120.9,
+   82.38
+  ]
+ },
+ "SM_Coffin_Open_01": {
+  "folder": "Props/Burial",
+  "collision": "box",
+  "size": [
+   92.77,
+   205.6,
+   47.1
+  ]
+ },
+ "SM_Coffin_Lid_01": {
+  "folder": "Props/Burial",
+  "collision": "",
+  "size": [
+   86.36,
+   205.6,
+   10.87
+  ]
+ },
+ "SM_Coffin_Ajar_01": {
+  "folder": "Props/Burial",
+  "collision": "box",
+  "size": [
+   93.76,
+   209.08,
+   57.17
+  ]
+ },
+ "SM_Sarcophagus_Empty_01": {
+  "folder": "Props/Burial",
+  "collision": "box",
+  "size": [
+   126.81,
+   254.65,
+   88.0
+  ]
+ },
+ "SM_Sarcophagus_Lid_01": {
+  "folder": "Props/Burial",
+  "collision": "",
+  "size": [
+   124.98,
+   245.47,
+   34.83
+  ]
+ },
+ "SM_Sarcophagus_Sealed_01": {
+  "folder": "Props/Burial",
+  "collision": "box",
+  "size": [
+   126.87,
+   254.5,
+   122.63
+  ]
+ },
+ "SM_Font_Moonwater_01": {
+  "folder": "Props/Ritual",
+  "collision": "round",
+  "size": [
+   122.4,
+   122.4,
+   121.9
+  ]
+ },
+ "SM_Altar_Votive_01": {
+  "folder": "Props/Ritual",
+  "collision": "box",
+  "size": [
+   223.02,
+   112.66,
+   112.4
+  ]
+ },
+ "SM_Finial_Steeple_01": {
+  "folder": "Architecture/Trim",
+  "collision": "box",
+  "size": [
+   69.7,
+   47.03,
+   186.62
+  ]
+ },
+ "SM_Finial_Vault_01": {
+  "folder": "Architecture/Trim",
+  "collision": "box",
+  "size": [
+   63.38,
+   46.83,
+   123.65
+  ]
+ },
+ "SM_Urn_Funerary_01": {
+  "folder": "Props/Ritual",
+  "collision": "",
+  "size": [
+   34.19,
+   25.2,
+   43.65
+  ]
+ },
+ "SM_Casket_Reliquary_01": {
+  "folder": "Props/Ritual",
+  "collision": "",
+  "size": [
+   31.0,
+   25.0,
+   30.4
+  ]
+ },
+ "SM_Chalice_Sacrament_01": {
+  "folder": "Props/Ritual",
+  "collision": "",
+  "size": [
+   31.0,
+   24.4,
+   39.75
+  ]
+ }
+}

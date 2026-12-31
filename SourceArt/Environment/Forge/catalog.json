@@ -1,0 +1,209 @@
+{
+ "SM_Anvil_Iron_01": {
+  "folder": "Props/Smithing",
+  "collision": "box",
+  "size": [
+   78.04,
+   32.2,
+   34.86
+  ]
+ },
+ "SM_Stump_Banded_01": {
+  "folder": "Props/Smithing",
+  "collision": "round",
+  "size": [
+   69.13,
+   69.25,
+   63.57
+  ]
+ },
+ "SM_Anvil_Mounted_01": {
+  "folder": "Props/Smithing",
+  "collision": "round",
+  "size": [
+   81.46,
+   69.25,
+   98.33
+  ]
+ },
+ "SM_Hammer_Smith_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   25.75,
+   41.8,
+   9.2
+  ]
+ },
+ "SM_Mallet_Carver_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   25.75,
+   34.9,
+   9.2
+  ]
+ },
+ "SM_Tongs_Smith_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   15.3,
+   49.73,
+   4.2
+  ]
+ },
+ "SM_Horseshoe_01": {
+  "folder": "Props/Smithing",
+  "collision": "",
+  "size": [
+   20.1,
+   22.49,
+   3.36
+  ]
+ },
+ "SM_Horseshoes_Heap_01": {
+  "folder": "Props/Smithing",
+  "collision": "",
+  "size": [
+   33.17,
+   29.17,
+   17.76
+  ]
+ },
+ "SM_Ingots_Steel_01": {
+  "folder": "Props/Smithing",
+  "collision": "",
+  "size": [
+   33.59,
+   43.37,
+   22.35
+  ]
+ },
+ "SM_Ingots_Copper_01": {
+  "folder": "Props/Smithing",
+  "collision": "",
+  "size": [
+   35.61,
+   43.27,
+   22.35
+  ]
+ },
+ "SM_Ingots_Gold_01": {
+  "folder": "Props/Smithing",
+  "collision": "",
+  "size": [
+   34.5,
+   43.93,
+   22.35
+  ]
+ },
+ "SM_Billet_Heated_01": {
+  "folder": "Props/Smithing",
+  "collision": "",
+  "size": [
+   32.0,
+   13.8,
+   7.55
+  ]
+ },
+ "SM_Grindstone_Treadle_01": {
+  "folder": "Props/Smithing",
+  "collision": "box",
+  "size": [
+   94.4,
+   89.24,
+   126.55
+  ]
+ },
+ "SM_Bellows_Hand_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   44.82,
+   128.85,
+   20.36
+  ]
+ },
+ "SM_Coals_Cold_01": {
+  "folder": "Props/Smithing",
+  "collision": "",
+  "size": [
+   86.62,
+   86.2,
+   24.13
+  ]
+ },
+ "SM_Coals_Hot_01": {
+  "folder": "Props/Smithing",
+  "collision": "",
+  "size": [
+   86.95,
+   86.2,
+   25.8
+  ]
+ },
+ "SM_Forge_Canopy_01": {
+  "folder": "Props/Smithing",
+  "collision": "box",
+  "size": [
+   145.0,
+   145.0,
+   297.85
+  ]
+ },
+ "SM_Fork_Hay_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   29.93,
+   10.69,
+   178.63
+  ]
+ },
+ "SM_Spade_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   32.2,
+   7.59,
+   171.5
+  ]
+ },
+ "SM_Rake_Hay_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   62.6,
+   16.59,
+   167.1
+  ]
+ },
+ "SM_Pickaxe_Miner_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   72.76,
+   11.14,
+   112.07
+  ]
+ },
+ "SM_Axe_Woodcutter_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   33.2,
+   8.7,
+   100.6
+  ]
+ },
+ "SM_Scythe_Harvest_01": {
+  "folder": "Props/Tools",
+  "collision": "",
+  "size": [
+   91.29,
+   7.59,
+   124.9
+  ]
+ }
+}

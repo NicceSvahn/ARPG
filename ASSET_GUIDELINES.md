@@ -26,16 +26,52 @@ Kartorna ligger kvar under `Content/Blueprints/Maps` så att WFC, spelregler och
 - De tidigare Blueprint-varianterna finns som `BP_Barrel_Wood_02`, `BP_Wall_Dungeon_01`, `BP_Torch_Lit` och `BP_Torch_Unlit`. `BP_Axe_Betrayer` ligger med yxorna.
 - Ändra en gemensam Blueprint bara när ändringen ska slå igenom överallt. Skapa annars en egen variant.
 
+## Showroomets nya avdelningar
+
+I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exempelvis `SM_Chest_Treasure` och tryck F med objektet markerat. Små objekt står högre på sockel för inspektion. Alla visas i naturlig skala. De första tio raderna visar grundbiblioteket.
+
+| Rad | Samling | Antal | Exempel |
+|---|---|---:|---|
+| 11 | Light kits | 9 BP | Lyktor, lyktstolpar, glöd, ässja med punktljus |
+| 12–13 | Aftermath | 19 | Sköldar, pilar, ben, svepning, brutna vapen |
+| 14–15 | Camp | 17 | Tält, sovplatser, ved och belysning |
+| 16–17 | Crypt | 17 | Gravstenar, kistor, sarkofager, altare |
+| 18–19 | Dungeon | 16 | Galler, fällor, kedjor, bojor, hängbur |
+| 20–21 | Forge | 23 | Städ, slipsten, bälg, gårdsredskap |
+| 22–23 | Pantry | 24 | Mat, korgar, grytor, serveringsbrädor |
+| 24–26 | Tavern | 28 | Bardiskar, möbler, ölkrus och porslin |
+| 27–28 | Timber | 18 | Korsvirke, fönster, dörr, tak och gångbryggor |
+| 29–30 | Treasury | 21 | Skatter, alkemiredskap, tärningar och brädspel |
+| 31–32 | Vault | 16 | Valv, murar, stenläggning, trappor och rasmassor |
+| 33–34 | Village | 22 | Brunn, vagnar, marknadsstånd, skyltar och varor |
+| 35–36 | Decals | 20 MI | Blod, sot, stövlar och hjulspår |
+
+### När du bygger
+
+- Sök efter funktion under `Content/Art/Environment`. Exempelvis finns mat från både marknaden och värdshuset i `Props/Food`. Samlingsnamnen används i showroomet och i [källbiblioteket](SourceArt/Environment).
+- Snäpp timmer- och stenväggar i steg om 100 cm. Fem sektioner på 400 cm täcker en WFC-ruta. Våningshöjden för Timber är 320 cm och för Vault 400 cm. Kombinera `Wall_Passage_400` med `Door_Ironbound_160` eller lämna öppet. Taknocken går längs Y. Takets 400/200 anger längden, med taksprång på sidorna.
+- Alla 221 tillägg har pivot på underkant. För de nya golven anger du negativt Z motsvarande höjden i respektive `catalog.json` för att lägga högsta punkten vid noll. Stenarnas ytor varierar något. Sätt sarkofaglocket 88 cm över basens origo och kistlocket cirka 46 cm över träkistans.
+- `BP_*_Lit_01` i Assemblies ger lokalt ljus. Motsvarande SM är fristående modeller. Eldstäderna i Camp visar glöd eller aska. Fällorna, kistorna, dörrarna och spåren är statisk scenografi utan skade-, öppnings- eller annan spelmekanik.
+- Dra en `MI_Decal_*` från `Environment/Decals` till en yta. Rikta projektionen in mot underlaget. Börja med Decal Size X runt 5–10 cm för att minska genomslag på närliggande objekt. Y och Z styr utbredningen. För mindre märken som handavtryck kan 14 cm i Y och Z passa. Välj Fresh eller Dried för blod. Maskerna finns under `Textures/Decals`.
+- De större föremålen har förenklad kollision. Kontrollera passager i din egen karta och välj NoCollision för ren dekor vid behov.
+
+### Återskapa en samling
+
+1. Kör exempelvis `blender -b --factory-startup --python-exit-code 1 -P Tools/Blender/collection_builder.py -- Tavern --preview` från projektroten. Detta ersätter samlingens blend, FBX och catalog.json. Spara egna modelländringar separat först. Förhandsbilderna normaliserar objektstorlek. Maskerna byggs separat med [battle_marks.py](Tools/Blender/battle_marks.py).
+2. Kör [import_collections.py](Tools/Unreal/import_collections.py) via Unreal Editors ExecutePythonScript. Standardläget importerar saknade modeller och kontrollerar alla manifest. Startargumentet `-Pack=Tavern` importerar om hela den angivna samlingen. Måtten är i cm. En lista i collision anger separata konvexa kroppar i meter. Behåll UCX vid återimport.
+3. Kör [projected_traces.py](Tools/Unreal/projected_traces.py) för dekalernas master och instanser. Redan importerade masktexturer kräver egen Reimport om bildfilerna ändras.
+4. Kör [art_library.py](Tools/Unreal/art_library.py) för att ersätta showroomet från manifesten. Spara egna utställningar som separata kartor.
+
 ## Standard vid utökning
 
 1. Läs [ART_DIRECTION.md](ART_DIRECTION.md). Välj mapp efter funktion. Använd engelska sökbara namn med prefixen SM, BP, M, MI, T och NS. Exempelvis `SM_Barrel_Wood_03` eller `SM_Floor_Stone_400x400_04`. Lägg bara till en kategori när den faktiskt används.
 2. En Unreal-enhet är en centimeter. Kontrollera skala mot Manny vid 1,1,1. Sätt pivot i markkontakten, väggfästet eller greppet. Placera golvets ovansida vid Z = 0. Delar i en grupp kan dela lokalt origo. Testa snäppning och orientering mot intilliggande delar.
 3. Använd enkel kollision på stora föremål. Låt textilier, småprylar och VFX lämna gångvägen fri. Kontrollera kanal för MovementGround på spelbara golv. Befintliga rum har separata kollisionsvolymer. Undvik dubbla hinder där.
 4. Skapa en instans av `M_Surface` för vanliga ytor. Välj Albedo, Normal, Tint, Metallic och Roughness. Utgå från Slate, Limestone, Oak, Linen, Oxide eller Brass. Behåll specialmaterial för bland annat eld och rök. Bedöm LOD eller Nanite utifrån faktisk kostnad.
-5. Behåll redigerbara källor under `SourceArt` och importera via Unreal. [art_paths.json](Tools/Unreal/art_paths.json) kopplar tidigare källnamn till nuvarande paket. De gamla sökvägarna i manifestet är identifierare. Uppdatera manifestet och kategoriseringen i [art_library.py](Tools/Unreal/art_library.py) för nya modeller. Undvik manuella flyttar av uasset-filer.
-6. Kontrollera referenser, material och skala i Unreal, testa kollision och granska i spelkameran. Öppna showroomet igen efter sparning. Starta `Tools/Unreal/art_library.py` i en full Unreal Editor-session för att bygga om showroomet. Det ersätter utställningens placeringar och uppdaterar standardmaterialen. Ange `-VerifyGallery` vid editorstart för enbart verifiering med skriptet.
+5. Behåll redigerbara källor under `SourceArt` och importera via Unreal. [art_paths.json](Tools/Unreal/art_paths.json) kopplar tidigare källnamn till nuvarande paket. De gamla sökvägarna i manifestet är identifierare. Nya samlingar läses från sina egna catalog.json. Undvik manuella flyttar av uasset-filer.
+6. Kontrollera referenser, material och skala i Unreal, testa kollision och granska i spelkameran. Öppna showroomet igen efter sparning. Starta `Tools/Unreal/art_library.py` i en full Unreal Editor-session för att bygga om showroomet. Det ersätter utställningens placeringar och återanvänder standardmaterialen. Ange `-RebuildSurfaces` för att även bygga om standardmaterialen. Ange `-VerifyGallery` vid editorstart för enbart verifiering med skriptet.
 
-## Modellregister
+## Modellregister för grundbiblioteket
 
 Mått är avrundade lokala yttermått före placering och rotation. Gamla namn hjälper vid sökning i källfilerna.
 

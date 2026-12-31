@@ -15,6 +15,21 @@ tools=u.AssetToolsHelpers.get_asset_tools()
 L=u.MaterialEditingLibrary
 gallery='/Game/Blueprints/Maps/L_AssetGallery'
 assets={p.split('/')[-1]:d for p,d in mapping.items() if d.split('/')[-1].startswith('SM_')}
+import sys
+sys.path.insert(0,str(root/'Tools/Unreal'))
+from import_collections import catalog,check
+sys.path.pop(0)
+assert not set(assets).intersection(catalog)
+assets.update({k:v['path'] for k,v in catalog.items()})
+traces=sorted(p.split('.')[0] for p in lib.list_assets('/Game/Art/Environment/Decals',True,False) if '/MI_Decal_' in p)
+assert traces
+extra={}
+for pack in sorted({v['pack'] for v in catalog.values()}):
+ ps=sorted(v['path'] for v in catalog.values() if v['pack']==pack)
+ for i in range(0,len(ps),12):
+  extra[pack+' '+str(i//12+1)]=ps[i:i+12]
+for i in range(0,len(traces),10):
+ extra['Decals '+str(i//10+1)]=traces[i:i+10]
 def get(p):
  a=lib.load_asset(p)
  assert a,p
@@ -81,6 +96,8 @@ def legacy_sources():
   if not s.material_interface:
    axe.set_material(i,get('/Game/Art/Materials/Metal/M_Iron'))
    save(axe)
+rounds.update(k for k,v in catalog.items() if v['collision']=='round')
+blocks.update(k for k,v in catalog.items() if v['collision']=='box' or isinstance(v['collision'],list))
 def collisions():
  assert sms
  for key in sorted(blocks|rounds):
@@ -90,6 +107,11 @@ def collisions():
   assert sms.add_simple_collisions(m,kind)>=0,key
   save(m)
  log('collision complete')
+lighting={
+ 'Lantern_Amber':[(0,0,20)],'Lantern_Mist':[(0,0,20)],'Lantern_Bracket':[(0,-27,20)],
+ 'LampPost_Single':[(74,0,184)],'LampPost_Double':[(-74,0,184),(74,0,184)],
+ 'Brazier_Low':[(0,0,76)],'Brazier_Watch':[(0,0,138)],'Campfire_Embers':[(0,0,44)],
+ 'Forge_Canopy':[(0,0,127)]}
 def mounts():
  sub=u.get_engine_subsystem(u.SubobjectDataSubsystem)
  funcs=u.SubobjectDataBlueprintFunctionLibrary
@@ -103,6 +125,8 @@ def mounts():
  'RoseWindow':[('SM_EV_Bay',0,0,0),('SM_EV_Wheel',0,0,0)],
  'Barrel_Grounded':[('Barrel',0,0,48.5)],'Wall_Grounded':[('Dungeon_Full_Wall_1',-160.6,0,28)],
  'Torch_Mounted':[('Torch',-48.4,-20.4,46.4)]}
+ for name,points in lighting.items():
+  groups[name+'_Lit']=[('SM_'+name+'_01',0,0,0)]+[('Light',*p) for p in points]
  for name,parts in groups.items():
   p=folder+'BP_'+name+'_01'
   if lib.does_asset_exist(p):continue
@@ -119,7 +143,12 @@ def mounts():
    lit=k=='Light'
    _,comp=component(pivot,u.PointLightComponent if lit else u.StaticMeshComponent,'Part_'+str(i))
    setp(comp,relative_location=u.Vector(x,y,z),mobility=u.ComponentMobility.MOVABLE)
-   if lit:setp(comp,intensity_units=u.LightUnits.LUMENS,intensity=310. if name=='Fireplace_Lit' else 28.,cast_shadows=False,light_color=u.Color(255,176,93,255),attenuation_radius=370.)
+   if lit and name[:-4] in lighting:
+    cool=name.startswith('Lantern_Mist')
+    power=97. if name.startswith('Lantern') else 310.
+    color=u.Color(126,199,255,255) if cool else u.Color(255,168,83,255)
+    setp(comp,intensity_units=u.LightUnits.LUMENS,intensity=power,light_color=color,attenuation_radius=399.,source_radius=13.,cast_shadows=False)
+   elif lit:setp(comp,intensity_units=u.LightUnits.LUMENS,intensity=310. if name=='Fireplace_Lit' else 28.,cast_shadows=False,light_color=u.Color(255,176,93,255),attenuation_radius=370.)
    else:
     comp.set_static_mesh(get(assets[k]))
     comp.set_collision_profile_name('BlockAllDynamic' if k in blocks|rounds else 'NoCollision')
@@ -130,7 +159,8 @@ def mounts():
 
 def build():
  legacy_sources()
- surfaces=surface_library()
+ if '-RebuildSurfaces' in u.SystemLibrary.get_command_line():surfaces=surface_library()
+ else:surfaces={k:get('/Game/Art/Materials/Instances/'+v+'/MI_'+k) for k,v in [('Slate','Stone'),('Limestone','Stone'),('Brass','Stone')]}
  collisions()
  groups=mounts()
  world=u.EditorLoadingAndSavingUtils.new_blank_map(False)
@@ -157,20 +187,30 @@ def build():
   c.set_text_render_color(u.Color(255,230,182,255))
  rows={}
  for old,p in assets.items():
+  if old in catalog:continue
   cat=p.split('/')[4] if '/Environment/' in p else 'Weapons'
   if cat=='Architecture':cat='Floors' if '/Floors/' in p else 'Architecture'
   if cat=='Debris':cat='Decorations'
   if '/Ritual/' in p:cat='Ritual'
   if cat=='Props' and any(x in p for x in ['/Tableware/','/Food/','/Pottery/','/Books/']):cat='Tabletop'
   rows.setdefault(cat,[]).append(p)
- rows['Assemblies']=groups+[p for p in mapping.values() if '/BP_' in p]
+ rows['Light kits']=groups[-len(lighting):]
+ rows['Assemblies']=groups[:-len(lighting)]+[p for p in mapping.values() if '/BP_' in p]
+ rows.update(extra)
  x=0
- for ix,cat in enumerate(['Tabletop','Props','Furniture','Lighting','Decorations','Weapons','Ritual','Floors','Architecture','Assemblies']):
+ for ix,cat in enumerate(['Tabletop','Props','Furniture','Lighting','Decorations','Weapons','Ritual','Floors','Architecture','Assemblies','Light kits']+list(extra)):
   ps=sorted(rows[cat])
   folder='Exhibits/%02d %s'%(ix+1,cat)
   items=[]
   for p in ps:
    n=p.split('/')[-1]
+   if p in traces:
+    a=spawn(u.DecalActor,n,0,0,0,0,-90)
+    c=a.get_component_by_class(u.DecalComponent)
+    c.set_decal_material(get(p))
+    setp(c,decal_size=u.Vector(9,99,99),fade_screen_size=0.)
+    items.append((a,n,u.Vector(),u.Vector(99,99,0),272))
+    continue
    if n.startswith('BP_'):
     a=spawn(get(p).generated_class(),n,0,0,0,90)
     models=[comp for comp in a.get_components_by_class(u.StaticMeshComponent) if comp.static_mesh]
@@ -186,25 +226,27 @@ def build():
   x+=dep/2+332
   y=-sum(i[4] for i in items)*.5
   log((cat,x,y,dep))
+  assert y>-3600,(cat,y)
   plinth(x,-y+144,5,158,158,10,'Limestone')
   actor=spawn(u.SkeletalMeshActor,'Manny '+cat,x,-y+144,11,180)
   actor.skeletal_mesh_component.set_skeletal_mesh_asset(manny)
   title('Manny',x-82,-y+144,12,17)
   plinth(x,-abs(y)-142,114,31,266,228,'Slate')
   title('%02d'%(ix+1),x-17,y-142,121,68)
-  title(cat.upper(),x-17,y-142,65,26)
+  title(cat.upper(),x-17,y-142,65,min(26,350/len(cat)))
   plinth(x-17,y-142,108,3,179,3,'Brass')
   for j,(a,n,o,e,width) in enumerate(items):
    h=74 if e.z<42 and e.x<110 and e.y<106 else 18
    yy=y+width/2
    a.set_actor_location(u.Vector(x-o.x,yy-o.y,h+e.z-o.z+.2),False,True)
    dx=max(132,2*e.x+38)
-   plinth(x,yy,h*.5,dx,width-16,h,'Limestone' if j%2==0 else 'Slate')
+   plinth(x,yy,h*.5,dx,width-16,h,'Limestone' if j%2==0 or isinstance(a,u.DecalActor) else 'Slate')
    plinth(x-dx/2-5,yy,22,10,width-18,44,'Slate')
    plinth(x-dx/2-11,yy,42,2,width-18,3,'Brass')
    title(n,x-dx/2-12,yy,14,min(21,(width-38)/(len(n)*.66)))
    y+=width
-  for yy in range(-2400,2401,800):
+  for yy in range(-3200,3201,800):
+   if abs(yy)>y+720:continue
    a=spawn(u.PointLight,'Soft fill',x-263,yy,540)
    c=a.get_component_by_class(u.PointLightComponent);c.set_mobility(u.ComponentMobility.MOVABLE)
    setp(c,intensity_units=u.LightUnits.LUMENS,intensity=3250.,attenuation_radius=1110.,source_radius=118.,cast_shadows=False)
@@ -224,8 +266,19 @@ def verify():
  actors=u.get_editor_subsystem(u.EditorActorSubsystem).get_all_level_actors()
  labels={a.get_actor_label() for a in actors}
  assert {p.split('/')[-1] for p in assets.values()}<=labels
- assert len([a for a in actors if isinstance(a,u.SkeletalMeshActor)])==10
- assert len([n for n in labels if n.startswith('BP_')])==14
+ assert len([a for a in actors if isinstance(a,u.SkeletalMeshActor)])==11+len(extra)
+ check()
+ projected={a.get_actor_label():a.get_component_by_class(u.DecalComponent) for a in actors if isinstance(a,u.DecalActor)}
+ assert len(projected)==len(traces)
+ for path in traces:
+  mi=get(path)
+  assert projected[mi.get_name()].get_decal_material()==mi,path
+  assert L.get_material_instance_texture_parameter_value(mi,'Mask').get_name().startswith('T_'+mi.get_name()[9:].split('_Fresh')[0].split('_Dried')[0].removesuffix('_01')+'_Mask'),path
+ assert len([n for n in labels if n.startswith('BP_')])==14+len(lighting)
+ for name,pts in lighting.items():
+  a=next(a for a in actors if a.get_actor_label()=='BP_'+name+'_Lit_01')
+  lights=a.get_components_by_class(u.PointLightComponent)
+  assert len(lights)==len(pts) and all(c.get_editor_property('intensity')>0 for c in lights),name
  for a in actors:
   if a.get_actor_label().startswith(('SM_','BP_')):
    o,e=a.get_actor_bounds(False)

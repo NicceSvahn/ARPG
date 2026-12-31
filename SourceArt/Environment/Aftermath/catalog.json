@@ -1,0 +1,173 @@
+{
+ "SM_Skull_Human_01": {
+  "folder": "Props/Remains",
+  "collision": "",
+  "size": [
+   16.2,
+   21.18,
+   20.4
+  ]
+ },
+ "SM_Skull_Jawless_01": {
+  "folder": "Props/Remains",
+  "collision": "",
+  "size": [
+   16.2,
+   21.18,
+   17.35
+  ]
+ },
+ "SM_Bone_Femur_01": {
+  "folder": "Props/Remains",
+  "collision": "",
+  "size": [
+   46.5,
+   5.82,
+   4.74
+  ]
+ },
+ "SM_Bones_Ribcage_01": {
+  "folder": "Props/Remains",
+  "collision": "",
+  "size": [
+   73.03,
+   48.35,
+   19.1
+  ]
+ },
+ "SM_Skeleton_Fallen_01": {
+  "folder": "Props/Remains",
+  "collision": "",
+  "size": [
+   73.97,
+   163.06,
+   22.46
+  ]
+ },
+ "SM_Bones_Scattered_01": {
+  "folder": "Props/Remains",
+  "collision": "",
+  "size": [
+   104.86,
+   70.58,
+   22.66
+  ]
+ },
+ "SM_Skulls_Heap_01": {
+  "folder": "Props/Remains",
+  "collision": "",
+  "size": [
+   65.52,
+   66.05,
+   50.8
+  ]
+ },
+ "SM_Shield_Round_01": {
+  "folder": "Props/Armory",
+  "collision": "",
+  "size": [
+   84.31,
+   84.23,
+   15.0
+  ]
+ },
+ "SM_Shield_Splintered_01": {
+  "folder": "Debris/Battle",
+  "collision": "",
+  "size": [
+   84.27,
+   84.2,
+   15.0
+  ]
+ },
+ "SM_Arrow_Bodkin_01": {
+  "folder": "Props/Armory",
+  "collision": "",
+  "size": [
+   3.69,
+   4.23,
+   79.3
+  ]
+ },
+ "SM_Shield_Pierced_01": {
+  "folder": "Debris/Battle",
+  "collision": "",
+  "size": [
+   101.31,
+   90.21,
+   60.87
+  ]
+ },
+ "SM_Arrows_Impact_01": {
+  "folder": "Debris/Battle",
+  "collision": "",
+  "size": [
+   48.99,
+   25.09,
+   74.14
+  ]
+ },
+ "SM_Helmet_Stand_01": {
+  "folder": "Props/Armory",
+  "collision": "",
+  "size": [
+   32.23,
+   33.8,
+   57.07
+  ]
+ },
+ "SM_Helmet_Discarded_01": {
+  "folder": "Debris/Battle",
+  "collision": "",
+  "size": [
+   30.86,
+   37.97,
+   29.21
+  ]
+ },
+ "SM_Sword_Guard_01": {
+  "folder": "Props/Armory",
+  "collision": "",
+  "size": [
+   39.0,
+   123.9,
+   7.8
+  ]
+ },
+ "SM_Sword_Fractured_01": {
+  "folder": "Debris/Battle",
+  "collision": "",
+  "size": [
+   77.22,
+   100.5,
+   7.8
+  ]
+ },
+ "SM_Spear_Snapped_01": {
+  "folder": "Debris/Battle",
+  "collision": "",
+  "size": [
+   147.84,
+   49.08,
+   8.06
+  ]
+ },
+ "SM_Timber_Splinters_01": {
+  "folder": "Debris/Wood",
+  "collision": "",
+  "size": [
+   127.13,
+   80.96,
+   8.15
+  ]
+ },
+ "SM_Shroud_Bound_01": {
+  "folder": "Props/Remains",
+  "collision": "",
+  "size": [
+   47.46,
+   193.7,
+   31.2
+  ]
+ }
+}

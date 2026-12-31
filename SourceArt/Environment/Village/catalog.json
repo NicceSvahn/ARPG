@@ -1,0 +1,200 @@
+{
+ "SM_Well_Village_01": {
+  "folder": "Architecture/Yard",
+  "collision": "round",
+  "size": [
+   321.46,
+   196.7,
+   345.45
+  ]
+ },
+ "SM_Wheel_Wagon_01": {
+  "folder": "Props/Transport",
+  "collision": "",
+  "size": [
+   131.79,
+   27.75,
+   131.49
+  ]
+ },
+ "SM_Cart_Farm_01": {
+  "folder": "Props/Transport",
+  "collision": "box",
+  "size": [
+   218.0,
+   387.82,
+   173.24
+  ]
+ },
+ "SM_Wagon_Covered_01": {
+  "folder": "Props/Transport",
+  "collision": "box",
+  "size": [
+   218.0,
+   393.03,
+   270.2
+  ]
+ },
+ "SM_Wheelbarrow_01": {
+  "folder": "Props/Transport",
+  "collision": "box",
+  "size": [
+   98.1,
+   238.29,
+   106.3
+  ]
+ },
+ "SM_Stall_Striped_Wine_01": {
+  "folder": "Props/Market",
+  "collision": "box",
+  "size": [
+   325.84,
+   219.2,
+   305.54
+  ]
+ },
+ "SM_Stall_Striped_Sage_01": {
+  "folder": "Props/Market",
+  "collision": "box",
+  "size": [
+   325.84,
+   219.2,
+   305.54
+  ]
+ },
+ "SM_Crate_Freight_01": {
+  "folder": "Props/Crates",
+  "collision": "box",
+  "size": [
+   109.03,
+   97.3,
+   98.45
+  ]
+ },
+ "SM_Crate_Market_01": {
+  "folder": "Props/Crates",
+  "collision": "box",
+  "size": [
+   99.5,
+   84.5,
+   33.45
+  ]
+ },
+ "SM_Crate_Small_01": {
+  "folder": "Props/Crates",
+  "collision": "box",
+  "size": [
+   65.28,
+   66.5,
+   56.15
+  ]
+ },
+ "SM_Crate_Open_01": {
+  "folder": "Props/Crates",
+  "collision": "box",
+  "size": [
+   97.9,
+   94.2,
+   96.65
+  ]
+ },
+ "SM_Crates_Stacked_01": {
+  "folder": "Props/Crates",
+  "collision": "box",
+  "size": [
+   211.46,
+   93.6,
+   171.99
+  ]
+ },
+ "SM_Crate_Apples_01": {
+  "folder": "Props/Food",
+  "collision": "box",
+  "size": [
+   91.0,
+   70.6,
+   47.41
+  ]
+ },
+ "SM_Crate_Pears_01": {
+  "folder": "Props/Food",
+  "collision": "box",
+  "size": [
+   91.0,
+   70.6,
+   48.18
+  ]
+ },
+ "SM_Crate_Turnips_01": {
+  "folder": "Props/Food",
+  "collision": "box",
+  "size": [
+   91.0,
+   70.6,
+   47.41
+  ]
+ },
+ "SM_Crate_Plums_01": {
+  "folder": "Props/Food",
+  "collision": "box",
+  "size": [
+   91.0,
+   70.6,
+   47.41
+  ]
+ },
+ "SM_Fence_Rail_200_01": {
+  "folder": "Architecture/Yard",
+  "collision": "box",
+  "size": [
+   220.0,
+   21.75,
+   161.6
+  ]
+ },
+ "SM_Gate_Paddock_200_01": {
+  "folder": "Architecture/Yard",
+  "collision": "box",
+  "size": [
+   220.0,
+   31.3,
+   161.6
+  ]
+ },
+ "SM_Signpost_Crossroads_01": {
+  "folder": "Architecture/Yard",
+  "collision": "box",
+  "size": [
+   249.99,
+   47.1,
+   229.0
+  ]
+ },
+ "SM_Sign_Inn_01": {
+  "folder": "Decorations/Signs",
+  "collision": "",
+  "size": [
+   151.2,
+   21.55,
+   125.62
+  ]
+ },
+ "SM_Sign_Smith_01": {
+  "folder": "Decorations/Signs",
+  "collision": "",
+  "size": [
+   151.2,
+   17.4,
+   125.62
+  ]
+ },
+ "SM_Sign_Healer_01": {
+  "folder": "Decorations/Signs",
+  "collision": "",
+  "size": [
+   151.2,
+   20.81,
+   125.62
+  ]
+ }
+}

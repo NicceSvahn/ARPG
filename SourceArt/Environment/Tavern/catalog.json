@@ -1,0 +1,254 @@
+{
+ "SM_Stool_Square_01": {
+  "folder": "Furniture/Chairs",
+  "collision": "box",
+  "size": [
+   63.45,
+   60.0,
+   57.0
+  ]
+ },
+ "SM_Chair_Slat_01": {
+  "folder": "Furniture/Chairs",
+  "collision": "box",
+  "size": [
+   61.92,
+   60.0,
+   117.9
+  ]
+ },
+ "SM_Chair_Innkeeper_01": {
+  "folder": "Furniture/Chairs",
+  "collision": "box",
+  "size": [
+   63.09,
+   60.0,
+   136.5
+  ]
+ },
+ "SM_Stool_Bar_01": {
+  "folder": "Furniture/Chairs",
+  "collision": "round",
+  "size": [
+   61.8,
+   61.8,
+   90.2
+  ]
+ },
+ "SM_Table_Banquet_01": {
+  "folder": "Furniture/Tables",
+  "collision": "box",
+  "size": [
+   295.68,
+   113.5,
+   89.93
+  ]
+ },
+ "SM_Bench_Trestle_01": {
+  "folder": "Furniture/Benches",
+  "collision": "box",
+  "size": [
+   255.63,
+   41.3,
+   49.43
+  ]
+ },
+ "SM_Table_Drawer_01": {
+  "folder": "Furniture/Tables",
+  "collision": "box",
+  "size": [
+   138.28,
+   91.7,
+   81.1
+  ]
+ },
+ "SM_Table_Round_01": {
+  "folder": "Furniture/Tables",
+  "collision": "round",
+  "size": [
+   157.77,
+   157.76,
+   91.12
+  ]
+ },
+ "SM_Bar_Straight_300_01": {
+  "folder": "Furniture/Counters",
+  "collision": "box",
+  "size": [
+   301.67,
+   106.95,
+   116.1
+  ]
+ },
+ "SM_Bar_End_150_01": {
+  "folder": "Furniture/Counters",
+  "collision": "box",
+  "size": [
+   151.77,
+   106.95,
+   116.1
+  ]
+ },
+ "SM_Shelf_Hutch_01": {
+  "folder": "Furniture/Shelves",
+  "collision": "box",
+  "size": [
+   191.6,
+   70.71,
+   238.1
+  ]
+ },
+ "SM_Cabinet_Low_01": {
+  "folder": "Furniture/Cabinets",
+  "collision": "box",
+  "size": [
+   171.6,
+   74.2,
+   120.1
+  ]
+ },
+ "SM_Keg_Tapped_01": {
+  "folder": "Props/Barrels",
+  "collision": "box",
+  "size": [
+   104.3,
+   123.9,
+   104.25
+  ]
+ },
+ "SM_Bottle_Wine_01": {
+  "folder": "Props/Pottery",
+  "collision": "",
+  "size": [
+   15.8,
+   15.8,
+   42.4
+  ]
+ },
+ "SM_Bottle_Bitters_01": {
+  "folder": "Props/Pottery",
+  "collision": "",
+  "size": [
+   14.6,
+   14.6,
+   29.95
+  ]
+ },
+ "SM_Bottle_Spirits_01": {
+  "folder": "Props/Pottery",
+  "collision": "",
+  "size": [
+   19.6,
+   19.6,
+   38.34
+  ]
+ },
+ "SM_Bottles_Assorted_01": {
+  "folder": "Props/Pottery",
+  "collision": "",
+  "size": [
+   73.6,
+   17.78,
+   39.5
+  ]
+ },
+ "SM_Tankard_Wood_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   28.16,
+   21.38,
+   22.4
+  ]
+ },
+ "SM_Tankard_Pewter_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   28.16,
+   21.38,
+   22.4
+  ]
+ },
+ "SM_Tankard_Clay_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   28.16,
+   21.38,
+   22.4
+  ]
+ },
+ "SM_Goblet_Silver_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   18.4,
+   18.4,
+   29.9
+  ]
+ },
+ "SM_Goblet_Bronze_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   18.4,
+   18.4,
+   29.9
+  ]
+ },
+ "SM_Plate_Ivory_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   38.8,
+   38.8,
+   5.5
+  ]
+ },
+ "SM_Plate_Elm_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   38.8,
+   38.8,
+   5.5
+  ]
+ },
+ "SM_Plates_Stack_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   40.31,
+   40.4,
+   17.2
+  ]
+ },
+ "SM_Knife_Table_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   34.15,
+   4.8,
+   3.35
+  ]
+ },
+ "SM_Spoon_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   26.8,
+   6.4,
+   2.34
+  ]
+ },
+ "SM_Board_Cutting_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   93.9,
+   41.9,
+   7.23
+  ]
+ }
+}
