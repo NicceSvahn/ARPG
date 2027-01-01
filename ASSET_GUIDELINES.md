@@ -65,6 +65,12 @@ I Outliner ligger varje rad under **Exhibits** med nummer och namn. Sök på exe
 | 68–69 | Homestead | 15 | Timmerfack, knutar, gavlar, farstukvistar, torvtak och dörr |
 | 70 | Cabins | 2 BP | Öppna timmerstugor med och utan snö |
 | 71–72 | Joinery | 16 | Hyvelbänkar, trampsvarv, sågbockar, brädstaplar, verktygslådor och lösa verktyg |
+| 73–74 | Brewhouse | 16 | Kopparpanna, maltkvarn, mäskkar, jäskar, humle, fatställ, flaskor, dryckeshorn och skylt |
+
+### Gårdsbryggeri
+
+- Sök efter `Props/Brewing` för bryggutrustning. Placera `SM_Rack_Tuns_Serving_01` bakom disken och `SM_Rack_Tuns_Cellar_01` i förrådet. Flaskstället ligger i `Furniture/Shelves` och provsmakningsbrickan i `Props/Tableware`.
+- Båda `Trellis_Hops` har samma kollisionsmått. Placera dem med 200 cm mellan radernas mittlinjer för cirka 167 cm fri passage.
 
 ### Snickarverkstad
 

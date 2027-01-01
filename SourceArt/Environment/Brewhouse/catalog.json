@@ -1,0 +1,181 @@
+{
+ "SM_Kettle_BrewCopper_01": {
+  "folder": "Props/Brewing",
+  "collision": [
+   [
+    0,
+    0,
+    1.014,
+    1.613,
+    1.623,
+    2.028
+   ],
+   [
+    0,
+    0.712,
+    2.56,
+    0.312,
+    0.312,
+    1.363
+   ]
+  ],
+  "size": [
+   211.43,
+   180.06,
+   323.96
+  ]
+ },
+ "SM_Paddle_Mash_01": {
+  "folder": "Props/Brewing",
+  "collision": "",
+  "size": [
+   173.15,
+   24.5,
+   9.09
+  ]
+ },
+ "SM_Vat_Mash_01": {
+  "folder": "Props/Brewing",
+  "collision": "round",
+  "size": [
+   167.4,
+   183.47,
+   222.64
+  ]
+ },
+ "SM_Vat_Fermenting_01": {
+  "folder": "Props/Brewing",
+  "collision": "round",
+  "size": [
+   170.4,
+   183.47,
+   145.1
+  ]
+ },
+ "SM_Mill_Malt_01": {
+  "folder": "Props/Brewing",
+  "collision": "box",
+  "size": [
+   141.45,
+   83.65,
+   149.9
+  ]
+ },
+ "SM_Trellis_Hops_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    0,
+    1.756,
+    3.542,
+    0.329,
+    3.512
+   ]
+  ],
+  "size": [
+   398.52,
+   113.32,
+   371.67
+  ]
+ },
+ "SM_Trellis_Hops_Snow_01": {
+  "folder": "Architecture/Farm",
+  "collision": [
+   [
+    0,
+    0,
+    1.756,
+    3.542,
+    0.329,
+    3.512
+   ]
+  ],
+  "size": [
+   419.39,
+   74.01,
+   371.72
+  ]
+ },
+ "SM_Tray_DryingHops_01": {
+  "folder": "Props/Brewing",
+  "collision": "",
+  "size": [
+   114.5,
+   67.8,
+   17.53
+  ]
+ },
+ "SM_Flask_SealedAle_01": {
+  "folder": "Props/Brewing",
+  "collision": "",
+  "size": [
+   19.36,
+   19.65,
+   44.8
+  ]
+ },
+ "SM_Case_SealedAle_01": {
+  "folder": "Props/Brewing",
+  "collision": "box",
+  "size": [
+   85.33,
+   56.1,
+   50.9
+  ]
+ },
+ "SM_Rack_SealedAle_01": {
+  "folder": "Furniture/Shelves",
+  "collision": "box",
+  "size": [
+   162.2,
+   57.06,
+   208.8
+  ]
+ },
+ "SM_Horn_AleStand_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   58.91,
+   21.4,
+   45.74
+  ]
+ },
+ "SM_Rack_Tuns_Serving_01": {
+  "folder": "Props/Brewing",
+  "collision": "box",
+  "size": [
+   224.6,
+   119.37,
+   110.8
+  ]
+ },
+ "SM_Rack_Tuns_Cellar_01": {
+  "folder": "Props/Brewing",
+  "collision": "box",
+  "size": [
+   224.6,
+   119.37,
+   204.9
+  ]
+ },
+ "SM_Board_AleFlight_01": {
+  "folder": "Props/Tableware",
+  "collision": "",
+  "size": [
+   89.82,
+   24.7,
+   20.0
+  ]
+ },
+ "SM_Sign_Brewer_01": {
+  "folder": "Decorations/Signs",
+  "collision": "",
+  "size": [
+   139.9,
+   36.67,
+   149.65
+  ]
+ }
+}
